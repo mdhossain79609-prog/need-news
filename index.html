@@ -1,1 +1,76 @@
-
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b57">
+<title>NEED NEWS — সবার প্রয়োজন, সঠিক সংবাদ</title>
+<style>
+:root{--navy:#102b57;--blue:#1769aa;--red:#e63946;--ink:#172033;--muted:#687386;--paper:#f3f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(110deg,#102b57,#1769aa);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:900;letter-spacing:1px}.brand span{color:#ff5964}.tagline{font-size:13px;color:#dce9ff}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:700;font-size:14px}
+.breaking{background:#fff;padding:10px 5%;border-bottom:1px solid #e5eaf2;font-weight:700}.breaking b{background:var(--red);color:#fff;padding:5px 9px;border-radius:4px;margin-right:8px}
+main{max-width:1150px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#183b70,#2879b9);color:#fff;padding:28px;border-radius:16px;margin-bottom:22px}
+.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 10px}.hero p{max-width:680px;line-height:1.8;margin:0;color:#e8f2ff}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.categories a{background:#fff;border:1px solid #dce4ef;color:#234;padding:8px 13px;border-radius:22px;text-decoration:none;font-weight:700;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px}.section-title{font-size:22px;margin:0 0 14px;border-left:5px solid var(--red);padding-left:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card,.sidebox,.editor{background:#fff;border:1px solid #e4eaf2;border-radius:13px;overflow:hidden;box-shadow:0 4px 16px #1720330a}
+.thumb{height:135px;background:linear-gradient(135deg,#dbeafe,#a8c8e9);display:grid;place-items:center;color:#234;font-size:38px}
+.cardbody{padding:15px}.meta{font-size:12px;color:var(--blue);font-weight:800}.card h3{font-size:18px;line-height:1.5;margin:7px 0}.card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 10px}
+.card a{color:var(--red);font-weight:800;text-decoration:none}.sidebox{padding:16px;margin-bottom:15px}.sidebox h3{margin:0 0 10px}.sidebox p{color:var(--muted);font-size:14px;line-height:1.7}
+.editor{padding:18px;margin-top:24px}.editor h2{margin-top:0}label{display:block;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #ccd6e3;border-radius:8px;font:inherit}textarea{min-height:85px;resize:vertical}button{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:8px;font-weight:800;margin-top:12px;cursor:pointer}.notice{background:#fff8e6;border:1px solid #f1d99a;color:#755500;padding:12px;border-radius:9px;font-size:13px;line-height:1.7;margin-top:18px}
+footer{text-align:center;background:#102b57;color:#dce9ff;padding:22px;margin-top:30px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.brand{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">NEED <span>NEWS</span></div><div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div></div>
+  <nav><a href="#home">হোম</a><a href="#news">সর্বশেষ সংবাদ</a><a href="#categories">বিভাগ</a><a href="#editor">নিউজ এডিটর</a></nav>
+</header>
+<div class="breaking"><b>ব্রেকিং</b> সর্বশেষ সংবাদ ও গুরুত্বপূর্ণ আপডেটের জন্য NEED NEWS-এর সঙ্গে থাকুন</div>
+<main id="home">
+<section class="hero"><h1>বিশ্বের খবর, এক জায়গায়</h1><p>বাংলাদেশ ও আন্তর্জাতিক সংবাদ পড়ুন, বিভিন্ন সূত্রের খবর মিলিয়ে দেখুন এবং সম্পাদনার জন্য নিজের খসড়া তৈরি করুন।</p></section>
+<div class="categories" id="categories"><a href="#news">সব খবর</a><a href="#news">বাংলাদেশ</a><a href="#news">আন্তর্জাতিক</a><a href="#news">অর্থনীতি</a><a href="#news">খেলাধুলা</a><a href="#news">প্রযুক্তি</a><a href="#news">বিনোদন</a></div>
+<div class="layout">
+<section id="news"><h2 class="section-title">সর্বশেষ সংবাদ</h2><div class="cards" id="newsCards">
+<article class="card"><div class="thumb">🌍</div><div class="cardbody"><div class="meta">আন্তর্জাতিক · নমুনা সংবাদ</div><h3>বিশ্বের গুরুত্বপূর্ণ খবর জানতে চোখ রাখুন NEED NEWS-এ</h3><p>এটি ওয়েবসাইটের নকশা দেখানোর জন্য নমুনা লেখা। লাইভ সংবাদ এখনো যুক্ত করা হয়নি।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
+<article class="card"><div class="thumb">🇧🇩</div><div class="cardbody"><div class="meta">বাংলাদেশ · নমুনা সংবাদ</div><h3>বাংলাদেশের খবরের জন্য আলাদা বিভাগ</h3><p>অনুমোদিত সংবাদসূত্র যুক্ত হলে এখানে সংবাদ, সূত্রের নাম এবং মূল লিংক দেখানো যাবে।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
+<article class="card"><div class="thumb">📈</div><div class="cardbody"><div class="meta">অর্থনীতি · নমুনা সংবাদ</div><h3>অর্থনীতি ও ব্যবসার আপডেট</h3><p>এখানে অর্থনীতি ও ব্যবসা বিষয়ক সংবাদ দেখানোর ব্যবস্থা রাখা হয়েছে।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
+<article class="card"><div class="thumb">💻</div><div class="cardbody"><div class="meta">প্রযুক্তি · নমুনা সংবাদ</div><h3>প্রযুক্তি জগতের নতুন খবর</h3><p>এটি ডেমো কনটেন্ট; প্রকৃত সংবাদ নয়।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
+</div></section>
+<aside><div class="sidebox"><h3>লাইভ সংবাদ</h3><p>এখানে ভবিষ্যতে অনুমোদিত সংবাদমাধ্যমের অফিসিয়াল লাইভ লিংক বা এমবেড দেখানো যাবে।</p></div><div class="sidebox"><h3>SMART NEWS MATCH</h3><p>একই ঘটনার একাধিক প্রতিবেদন শনাক্ত করে সম্মিলিত খসড়া তৈরির সুবিধা ভবিষ্যতে যুক্ত হবে। সম্পাদক যাচাই না করা পর্যন্ত কোনো খসড়া প্রকাশ হবে না।</p></div><div class="sidebox"><h3>আমাদের নীতি</h3><p>সংবাদসূত্র ও মূল লিংক উল্লেখ করুন। অনুমতি ছাড়া অন্যের পূর্ণ প্রতিবেদন, ছবি বা ভিডিও পুনঃপ্রকাশ করবেন না।</p></div></aside>
+</div>
+<section class="editor" id="editor"><h2>নিউজ এডিটর — নমুনা</h2><p>এখানে লেখা যোগ করলে তা এই ব্রাউজারে সাময়িকভাবে পৃষ্ঠায় দেখা যাবে। এটি অনলাইন প্রকাশনা বা স্থায়ী ডেটাবেস নয়।</p>
+<label for="headline">শিরোনাম</label><input id="headline" placeholder="সংবাদের শিরোনাম লিখুন">
+<label for="summary">সংক্ষিপ্ত বিবরণ</label><textarea id="summary" placeholder="সংবাদের সংক্ষিপ্ত বিবরণ লিখুন"></textarea>
+<label for="source">সংবাদসূত্র</label><input id="source" placeholder="সূত্রের নাম">
+<label for="url">মূল খবরের লিংক</label><input id="url" type="url" placeholder="https://...">
+<button onclick="addDraft()">খসড়া যোগ করুন</button><div id="draftMessage" aria-live="polite"></div>
+</section>
+<div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি একটি প্রাথমিক স্থির ওয়েবসাইটের নমুনা। এখনো RSS/API সংবাদ সংগ্রহ, স্বয়ংক্রিয় আপডেট, AI, লগইন, স্থায়ী ডেটাবেস বা অনলাইন প্রকাশনা যুক্ত নেই। এসবের জন্য পরবর্তী ধাপে নিরাপদ ব্যাকএন্ড ও অনুমোদিত সংবাদসূত্র সংযোগ করতে হবে।</div>
+</main>
+<footer>© 2026 NEED NEWS · সবার প্রয়োজন, সঠিক সংবাদ</footer>
+<script>
+function addDraft(){
+ const h=document.getElementById('headline').value.trim();
+ const s=document.getElementById('summary').value.trim();
+ const source=document.getElementById('source').value.trim();
+ const url=document.getElementById('url').value.trim();
+ const msg=document.getElementById('draftMessage');
+ if(!h||!s){msg.textContent='শিরোনাম ও বিবরণ লিখুন।';return;}
+ const card=document.createElement('article');card.className='card';
+ const body=document.createElement('div');body.className='cardbody';
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=source||'সম্পাদকের খসড়া';
+ const title=document.createElement('h3');title.textContent=h;
+ const desc=document.createElement('p');desc.textContent=s;
+ body.append(meta,title,desc);
+ if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='মূল সংবাদ দেখুন →';body.append(a);}
+ card.append(body);document.getElementById('newsCards').prepend(card);
+ msg.textContent='খসড়াটি এই পৃষ্ঠায় যোগ হয়েছে। এটি স্থায়ীভাবে সংরক্ষিত বা প্রকাশিত হয়নি।';
+}
+</script>
+</body>
+</html>
