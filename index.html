@@ -164,7 +164,13 @@ padding:25px;text-align:center;font-size:13px}
 
 <h2>নিউজ এডিটর</h2>
 <p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। এই সংস্করণে খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
-
+<label>Admin Token</label>
+<input
+ id="adminToken"
+ type="password"
+ placeholder="আপনার Admin Token লিখুন"
+ autocomplete="off"
+>
 <label>সংবাদ ID</label>
 <input id="editId" type="number" placeholder="সংবাদ ID লিখুন">
 <button type="button" class="secondary" onclick="loadNewsById()">এই ID-এর সংবাদ খুঁজুন</button>
@@ -203,7 +209,8 @@ padding:25px;text-align:center;font-size:13px}
 <input id="editVideo" placeholder="https://...">
 
 <div class="actions">
-<button onclick="saveLocalDraft()">খসড়া সংরক্ষণ</button>
+<button onclick="saveToDatabase()">ডেটাবেসে সংরক্ষণ</button>
+<button class="secondary" onclick="saveLocalDraft()">স্থানীয় খসড়া</button>
 <button class="secondary" onclick="clearEditor()">খালি করুন</button>
 </div>
 <div class="status" id="editorStatus"></div>
@@ -435,6 +442,58 @@ function goBackToNews(){
    behavior:"smooth",
    block:"start"
   });
+ }
+}
+ 
+async function saveToDatabase(){
+ const token=document.getElementById("adminToken").value.trim();
+ const id=Number(document.getElementById("editId").value);
+ const title=document.getElementById("editTitle").value.trim();
+ const status=document.getElementById("editorStatus");
+
+ if(!token){
+  status.textContent="Admin Token লিখুন।";
+  return;
+ }
+
+ if(!Number.isInteger(id)||id<1||!title){
+  status.textContent="সঠিক সংবাদ ID ও শিরোনাম দিন।";
+  return;
+ }
+
+ status.textContent="সংবাদ সংরক্ষণ হচ্ছে...";
+
+ try{
+  const response=await fetch(API+"/news/update",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+   },
+   body:JSON.stringify({
+    id:id,
+    title:title,
+    summary:document.getElementById("editSummary").value,
+    content:document.getElementById("editContent").value,
+    source_name:document.getElementById("editSource").value,
+    source_url:document.getElementById("editUrl").value,
+    category:document.getElementById("editCategory").value,
+    image_url:document.getElementById("editImage").value,
+    video_url:document.getElementById("editVideo").value
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error||"সংরক্ষণ ব্যর্থ হয়েছে");
+  }
+
+  status.textContent="সফল! সংবাদটি ডেটাবেসে সংরক্ষিত হয়েছে।";
+  await loadNews();
+
+ }catch(error){
+  status.textContent="সমস্যা: "+error.message;
  }
 }
 </script>
