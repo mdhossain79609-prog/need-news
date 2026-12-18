@@ -158,6 +158,9 @@ padding:25px;text-align:center;font-size:13px}
 
 <section class="panel" id="editor">
 <h2>নিউজ এডিটর</h2>
+ <button class="secondary" onclick="goBackToNews()">
+← সংবাদ তালিকায় ফিরে যান
+</button>
 <p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। এই সংস্করণে খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
 
 <label>সংবাদ ID</label>
@@ -397,6 +400,11 @@ async function loadSources(){
 loadNews();
 loadVideos();
 loadSources();
+ function goBackToNews(){
+  document.getElementById("news").scrollIntoView({
+    behavior:"smooth"
+  });
+}
 </script>
 </body>
 </html>
