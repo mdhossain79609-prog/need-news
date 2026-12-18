@@ -389,19 +389,34 @@ async function loadNews(){
 }
 
 function renderNews(){
+
  const q=(document.getElementById("newsSearch").value||"").toLowerCase();
- const items=allNews.filter(n=>
+
+ const items=[...allNews]
+ .sort((a,b)=>{
+   const dateA=new Date(a.published_at||a.collected_at||0).getTime()||0;
+   const dateB=new Date(b.published_at||b.collected_at||0).getTime()||0;
+
+   if(dateA!==dateB) return dateB-dateA;
+
+   return Number(b.id||0)-Number(a.id||0);
+ })
+ .filter(n=>
   String(n.title||"").toLowerCase().includes(q)||
   String(n.summary||"").toLowerCase().includes(q)
  );
+
  const box=document.getElementById("newsCards");
+
  if(!items.length){
   box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";
   return;
  }
+
  box.innerHTML=items.map(n=>{
   const img=n.image_url?validUrl(n.image_url):"";
   const url=validUrl(n.source_url);
+
   return `<article class="card" id="news-card-${Number(n.id)}">
    ${img!="#"&&img?`<img class="thumb" src="${esc(img)}" alt="">`:`<div class="placeholder">📰</div>`}
    <div class="cardbody">
