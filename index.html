@@ -149,7 +149,10 @@ padding:25px;text-align:center;font-size:13px}
     style="background:#087cf0;color:white;padding:13px 22px;border:0;border-radius:9px;font-size:16px;font-weight:bold;">
     🔄 এখনই খবর আপডেট করুন
   </button>
-  <p id="updateStatus">প্রতি ৩০ মিনিটে স্বয়ংক্রিয় আপডেট</p>
+  <button id="updateStatus"
+ onclick="showLatestNews()"
+ style="display:none;background:#087cf0;color:white;width:100%;padding:13px;">
+</button>
 </div>
 <input class="search" id="newsSearch" placeholder="সংবাদ খুঁজুন..." oninput="renderNews()">
 <div class="status" id="newsStatus">সংবাদ সংগ্রহ করা হচ্ছে...</div>
@@ -389,18 +392,10 @@ async function loadNews(){
 }
 
 function renderNews(){
-
  const q=(document.getElementById("newsSearch").value||"").toLowerCase();
 
  const items=[...allNews]
- .sort((a,b)=>{
-   const dateA=new Date(a.published_at||a.collected_at||0).getTime()||0;
-   const dateB=new Date(b.published_at||b.collected_at||0).getTime()||0;
-
-   if(dateA!==dateB) return dateB-dateA;
-
-   return Number(b.id||0)-Number(a.id||0);
- })
+ .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
  .filter(n=>
   String(n.title||"").toLowerCase().includes(q)||
   String(n.summary||"").toLowerCase().includes(q)
@@ -431,7 +426,6 @@ function renderNews(){
   </article>`;
  }).join("");
 }
-
 async function loadVideos(){
  const status=document.getElementById("videoStatus");
  try{
@@ -900,7 +894,19 @@ drawVideoFrame();
       loadVideos(),
       loadSources()
     ]);
+lastCollectedCount=Number(
+ result.saved??result.count??result.newCount??0
+);
 
+const notice=document.getElementById("updateStatus");
+
+if(lastCollectedCount>0){
+ notice.style.display="block";
+ notice.textContent="📰 নতুন খবর "+lastCollectedCount+
+ "টি সংগ্রহ করা হয়েছে — দেখতে চাপ দিন";
+}else{
+ notice.style.display="none";
+}
     status.textContent =
       "আপডেট সম্পন্ন! নতুন খবর: " +
       (result.saved ?? 0) +
@@ -912,6 +918,36 @@ drawVideoFrame();
     btn.disabled = false;
     btn.textContent = "🔄 এখনই খবর আপডেট করুন";
   }
+}
+ let lastCollectedCount=0;
+
+function showLatestNews(){
+ document.getElementById("newsSearch").value="";
+ renderNews();
+
+ document.getElementById("news").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+ const latest=[...allNews]
+  .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
+  .slice(0,lastCollectedCount);
+
+ setTimeout(()=>{
+  latest.forEach(n=>{
+   const card=document.getElementById("news-card-"+n.id);
+   if(card){
+    card.style.border="3px solid #087cf0";
+    card.style.background="#eaf4ff";
+   }
+  });
+
+  if(latest.length){
+   document.getElementById("news-card-"+latest[0].id)
+    .scrollIntoView({behavior:"smooth",block:"center"});
+  }
+ },400);
 }
 </script>
 </body>
