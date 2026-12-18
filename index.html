@@ -143,6 +143,14 @@ padding:25px;text-align:center;font-size:13px}
 
 <section class="section" id="news">
 <h2 class="section-title">সর্বশেষ লিখিত সংবাদ</h2>
+ <div style="text-align:center;margin:15px 0;">
+  <button onclick="manualNewsUpdate()"
+    id="newsUpdateBtn"
+    style="background:#087cf0;color:white;padding:13px 22px;border:0;border-radius:9px;font-size:16px;font-weight:bold;">
+    🔄 এখনই খবর আপডেট করুন
+  </button>
+  <p id="updateStatus">প্রতি ৩০ মিনিটে স্বয়ংক্রিয় আপডেট</p>
+</div>
 <input class="search" id="newsSearch" placeholder="সংবাদ খুঁজুন..." oninput="renderNews()">
 <div class="status" id="newsStatus">সংবাদ সংগ্রহ করা হচ্ছে...</div>
 <div class="cards" id="newsCards"></div>
@@ -852,6 +860,44 @@ async function recordNewsVideo(){
 
 drawPicture();
 drawVideoFrame();
+ async function manualNewsUpdate() {
+  const btn = document.getElementById("newsUpdateBtn");
+  const status = document.getElementById("updateStatus");
+
+  btn.disabled = true;
+  btn.textContent = "⏳ খবর সংগ্রহ হচ্ছে...";
+  status.textContent = "নতুন খবর আনা হচ্ছে, অপেক্ষা করুন...";
+
+  try {
+    const response = await fetch(
+      "https://need-news-api.mdhossainhossain74608.workers.dev/collect",
+      { method: "POST" }
+    );
+
+    if (!response.ok) {
+      throw new Error("সংবাদ সংগ্রহ করা যায়নি");
+    }
+
+    const result = await response.json();
+
+    await Promise.all([
+      loadNews(),
+      loadVideos(),
+      loadSources()
+    ]);
+
+    status.textContent =
+      "আপডেট সম্পন্ন! নতুন খবর: " +
+      (result.saved ?? 0) +
+      " টি";
+
+  } catch (error) {
+    status.textContent = "আপডেট ব্যর্থ: " + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔄 এখনই খবর আপডেট করুন";
+  }
+}
 </script>
 </body>
 </html>
