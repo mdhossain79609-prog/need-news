@@ -71,6 +71,75 @@ function addDraft(){
  card.append(body);document.getElementById('newsCards').prepend(card);
  msg.textContent='খসড়াটি এই পৃষ্ঠায় যোগ হয়েছে। এটি স্থায়ীভাবে সংরক্ষিত বা প্রকাশিত হয়নি।';
 }
+  // NEED NEWS: Live collected news
+const NEWS_API = "https://need-news-api.mdhossainhossain74608.workers.dev";
+
+async function loadCollectedNews() {
+  const container = document.getElementById("live-news");
+
+  if (!container) return;
+
+  container.innerHTML = "সংবাদ লোড হচ্ছে...";
+
+  try {
+    const response = await fetch(NEWS_API + "/news");
+
+    if (!response.ok) throw new Error("API error");
+
+    const news = await response.json();
+
+    if (!news.length) {
+      container.innerHTML = "এখনো কোনো সংবাদ নেই।";
+      return;
+    }
+
+    container.innerHTML = news.map(item => `
+      <article class="news-card">
+        <h3>${escapeNews(item.title)}</h3>
+        <p>${escapeNews(item.summary || "")}</p>
+        <small>${escapeNews(item.source_name || "")}</small>
+        <p>
+          <a href="${safeNewsUrl(item.source_url)}"
+             target="_blank" rel="noopener noreferrer">
+             মূল সংবাদ দেখুন
+          </a>
+        </p>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    container.textContent = "সংবাদ লোড করা যায়নি।";
+  }
+}
+
+function escapeNews(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeNewsUrl(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? escapeNews(url.href)
+      : "#";
+  } catch {
+    return "#";
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadCollectedNews();
+});
 </script>
+  <section id="live-news">
+  <h2>সর্বশেষ সংগৃহীত সংবাদ</h2>
+  <p>সংবাদ লোড হচ্ছে...</p>
+</section>
 </body>
 </html>
