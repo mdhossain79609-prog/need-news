@@ -1,145 +1,402 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b57">
-<title>NEED NEWS — সবার প্রয়োজন, সঠিক সংবাদ</title>
+<title>NEED NEWS — International News Network</title>
 <style>
-:root{--navy:#102b57;--blue:#1769aa;--red:#e63946;--ink:#172033;--muted:#687386;--paper:#f3f6fb;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink)}
-header{background:linear-gradient(110deg,#102b57,#1769aa);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:30px;font-weight:900;letter-spacing:1px}.brand span{color:#ff5964}.tagline{font-size:13px;color:#dce9ff}
-nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:700;font-size:14px}
-.breaking{background:#fff;padding:10px 5%;border-bottom:1px solid #e5eaf2;font-weight:700}.breaking b{background:var(--red);color:#fff;padding:5px 9px;border-radius:4px;margin-right:8px}
-main{max-width:1150px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#183b70,#2879b9);color:#fff;padding:28px;border-radius:16px;margin-bottom:22px}
-.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 10px}.hero p{max-width:680px;line-height:1.8;margin:0;color:#e8f2ff}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.categories a{background:#fff;border:1px solid #dce4ef;color:#234;padding:8px 13px;border-radius:22px;text-decoration:none;font-weight:700;font-size:14px}
-.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px}.section-title{font-size:22px;margin:0 0 14px;border-left:5px solid var(--red);padding-left:10px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card,.sidebox,.editor{background:#fff;border:1px solid #e4eaf2;border-radius:13px;overflow:hidden;box-shadow:0 4px 16px #1720330a}
-.thumb{height:135px;background:linear-gradient(135deg,#dbeafe,#a8c8e9);display:grid;place-items:center;color:#234;font-size:38px}
-.cardbody{padding:15px}.meta{font-size:12px;color:var(--blue);font-weight:800}.card h3{font-size:18px;line-height:1.5;margin:7px 0}.card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 10px}
-.card a{color:var(--red);font-weight:800;text-decoration:none}.sidebox{padding:16px;margin-bottom:15px}.sidebox h3{margin:0 0 10px}.sidebox p{color:var(--muted);font-size:14px;line-height:1.7}
-.editor{padding:18px;margin-top:24px}.editor h2{margin-top:0}label{display:block;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #ccd6e3;border-radius:8px;font:inherit}textarea{min-height:85px;resize:vertical}button{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:8px;font-weight:800;margin-top:12px;cursor:pointer}.notice{background:#fff8e6;border:1px solid #f1d99a;color:#755500;padding:12px;border-radius:9px;font-size:13px;line-height:1.7;margin-top:18px}
-footer{text-align:center;background:#102b57;color:#dce9ff;padding:22px;margin-top:30px;font-size:13px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.brand{font-size:25px}}
+:root{
+--navy:#102b57;--blue:#1769aa;--red:#e63946;
+--paper:#f2f5fa;--ink:#172033;--muted:#687386;
+--white:#fff;--border:#e1e7f0
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;
+background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(110deg,#102b57,#1769aa);
+color:white;padding:18px 5%;display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:29px;font-weight:900;letter-spacing:1px}
+.brand span{color:#ff5964}
+.tagline{font-size:12px;color:#dce9ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:700}
+.breaking{padding:11px 5%;background:white;font-weight:700}
+.breaking b{background:var(--red);color:white;padding:5px 9px;border-radius:4px}
+main{max-width:1200px;margin:22px auto;padding:0 15px}
+.hero{padding:28px;border-radius:15px;color:white;
+background:linear-gradient(120deg,#183b70,#2879b9)}
+.hero h1{font-size:clamp(27px,5vw,43px);margin:0 0 8px}
+.hero p{line-height:1.8;margin:0;color:#e8f2ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:white;border:1px solid var(--border);
+border-radius:11px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{margin:0;background:white;color:var(--navy);
+border:1px solid var(--border);padding:10px 14px}
+.tabs button.active{background:var(--navy);color:white}
+.section{margin:25px 0}
+.section-title{font-size:22px;border-left:5px solid var(--red);
+padding-left:10px;margin-bottom:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.panel{background:white;border:1px solid var(--border);
+border-radius:12px;overflow:hidden}
+.cardbody{padding:15px}
+.thumb{width:100%;height:165px;object-fit:cover;background:#dbeafe}
+.placeholder{height:115px;display:grid;place-items:center;
+background:linear-gradient(135deg,#dbeafe,#a8c8e9);font-size:40px}
+.meta{font-size:12px;color:var(--blue);font-weight:800}
+.card h3{font-size:18px;line-height:1.5;margin:8px 0}
+.card p{font-size:14px;line-height:1.8;color:var(--muted)}
+.card a{color:var(--red);font-weight:800;text-decoration:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;background:var(--blue);color:white;
+padding:10px 14px;border-radius:7px;font-weight:800;
+margin-top:8px;cursor:pointer}
+button.secondary{background:#e8eef7;color:var(--navy)}
+button.red{background:var(--red)}
+input,textarea,select{width:100%;padding:11px;
+border:1px solid #ccd6e3;border-radius:8px;font:inherit}
+textarea{min-height:100px;resize:vertical}
+label{display:block;font-weight:700;margin:12px 0 5px}
+.panel{padding:18px;margin-top:22px}
+.panel h2{margin-top:0}
+.search{margin:15px 0}
+.status{font-size:13px;color:var(--muted);padding:8px 0}
+.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.channel{background:white;border:1px solid var(--border);
+border-radius:10px;padding:13px;text-decoration:none;color:var(--navy);
+font-weight:800}
+.channel small{display:block;color:var(--muted);font-weight:400}
+.notice{background:#fff8e6;border:1px solid #f1d99a;
+padding:13px;border-radius:9px;font-size:13px;line-height:1.8}
+footer{margin-top:35px;background:var(--navy);color:#dce9ff;
+padding:25px;text-align:center;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:650px){
+.cards{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(3,1fr)}
+.brand{font-size:25px}
+.channels{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div><div class="brand">NEED <span>NEWS</span></div><div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div></div>
-  <nav><a href="#home">হোম</a><a href="#news">সর্বশেষ সংবাদ</a><a href="#categories">বিভাগ</a><a href="#editor">নিউজ এডিটর</a></nav>
-</header>
-<div class="breaking"><b>ব্রেকিং</b> সর্বশেষ সংবাদ ও গুরুত্বপূর্ণ আপডেটের জন্য NEED NEWS-এর সঙ্গে থাকুন</div>
-<main id="home">
-<section class="hero"><h1>বিশ্বের খবর, এক জায়গায়</h1><p>বাংলাদেশ ও আন্তর্জাতিক সংবাদ পড়ুন, বিভিন্ন সূত্রের খবর মিলিয়ে দেখুন এবং সম্পাদনার জন্য নিজের খসড়া তৈরি করুন।</p></section>
-<div class="categories" id="categories"><a href="#news">সব খবর</a><a href="#news">বাংলাদেশ</a><a href="#news">আন্তর্জাতিক</a><a href="#news">অর্থনীতি</a><a href="#news">খেলাধুলা</a><a href="#news">প্রযুক্তি</a><a href="#news">বিনোদন</a></div>
-<div class="layout">
-<section id="news"><h2 class="section-title">সর্বশেষ সংবাদ</h2><div class="cards" id="newsCards">
-<article class="card"><div class="thumb">🌍</div><div class="cardbody"><div class="meta">আন্তর্জাতিক · নমুনা সংবাদ</div><h3>বিশ্বের গুরুত্বপূর্ণ খবর জানতে চোখ রাখুন NEED NEWS-এ</h3><p>এটি ওয়েবসাইটের নকশা দেখানোর জন্য নমুনা লেখা। লাইভ সংবাদ এখনো যুক্ত করা হয়নি।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
-<article class="card"><div class="thumb">🇧🇩</div><div class="cardbody"><div class="meta">বাংলাদেশ · নমুনা সংবাদ</div><h3>বাংলাদেশের খবরের জন্য আলাদা বিভাগ</h3><p>অনুমোদিত সংবাদসূত্র যুক্ত হলে এখানে সংবাদ, সূত্রের নাম এবং মূল লিংক দেখানো যাবে।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
-<article class="card"><div class="thumb">📈</div><div class="cardbody"><div class="meta">অর্থনীতি · নমুনা সংবাদ</div><h3>অর্থনীতি ও ব্যবসার আপডেট</h3><p>এখানে অর্থনীতি ও ব্যবসা বিষয়ক সংবাদ দেখানোর ব্যবস্থা রাখা হয়েছে।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
-<article class="card"><div class="thumb">💻</div><div class="cardbody"><div class="meta">প্রযুক্তি · নমুনা সংবাদ</div><h3>প্রযুক্তি জগতের নতুন খবর</h3><p>এটি ডেমো কনটেন্ট; প্রকৃত সংবাদ নয়।</p><a href="#editor">খসড়া তৈরি করুন →</a></div></article>
-</div></section>
-<aside><div class="sidebox"><h3>লাইভ সংবাদ</h3><p>এখানে ভবিষ্যতে অনুমোদিত সংবাদমাধ্যমের অফিসিয়াল লাইভ লিংক বা এমবেড দেখানো যাবে।</p></div><div class="sidebox"><h3>SMART NEWS MATCH</h3><p>একই ঘটনার একাধিক প্রতিবেদন শনাক্ত করে সম্মিলিত খসড়া তৈরির সুবিধা ভবিষ্যতে যুক্ত হবে। সম্পাদক যাচাই না করা পর্যন্ত কোনো খসড়া প্রকাশ হবে না।</p></div><div class="sidebox"><h3>আমাদের নীতি</h3><p>সংবাদসূত্র ও মূল লিংক উল্লেখ করুন। অনুমতি ছাড়া অন্যের পূর্ণ প্রতিবেদন, ছবি বা ভিডিও পুনঃপ্রকাশ করবেন না।</p></div></aside>
+<div>
+<div class="brand">NEED <span>NEWS</span></div>
+<div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div>
 </div>
-<section class="editor" id="editor"><h2>নিউজ এডিটর — নমুনা</h2><p>এখানে লেখা যোগ করলে তা এই ব্রাউজারে সাময়িকভাবে পৃষ্ঠায় দেখা যাবে। এটি অনলাইন প্রকাশনা বা স্থায়ী ডেটাবেস নয়।</p>
-<label for="headline">শিরোনাম</label><input id="headline" placeholder="সংবাদের শিরোনাম লিখুন">
-<label for="summary">সংক্ষিপ্ত বিবরণ</label><textarea id="summary" placeholder="সংবাদের সংক্ষিপ্ত বিবরণ লিখুন"></textarea>
-<label for="source">সংবাদসূত্র</label><input id="source" placeholder="সূত্রের নাম">
-<label for="url">মূল খবরের লিংক</label><input id="url" type="url" placeholder="https://...">
-<button onclick="addDraft()">খসড়া যোগ করুন</button><div id="draftMessage" aria-live="polite"></div>
+<nav>
+<a href="#home">হোম</a>
+<a href="#news">লিখিত সংবাদ</a>
+<a href="#videos">ভিডিও সংবাদ</a>
+<a href="#tv">টিভি চ্যানেল</a>
+<a href="#editor">নিউজ এডিটর</a>
+</nav>
+</header>
+
+<div class="breaking">
+<b>ব্রেকিং</b> বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ সংবাদ
+</div>
+
+<main id="home">
+
+<section class="hero">
+<h1>বিশ্বের খবর, এক জায়গায়</h1>
+<p>বাংলাদেশ ও আন্তর্জাতিক সংবাদ, টিভি সংবাদ এবং ভিডিও সংবাদ একসঙ্গে দেখুন। সংবাদ যাচাই করুন, সম্পাদনা করুন এবং অনুমোদনের পর প্রকাশ করুন।</p>
 </section>
-<div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি একটি প্রাথমিক স্থির ওয়েবসাইটের নমুনা। এখনো RSS/API সংবাদ সংগ্রহ, স্বয়ংক্রিয় আপডেট, AI, লগইন, স্থায়ী ডেটাবেস বা অনলাইন প্রকাশনা যুক্ত নেই। এসবের জন্য পরবর্তী ধাপে নিরাপদ ব্যাকএন্ড ও অনুমোদিত সংবাদসূত্র সংযোগ করতে হবে।</div>
+
+<div class="stats">
+<div class="stat"><strong id="newsCount">০</strong><span>লিখিত সংবাদ</span></div>
+<div class="stat"><strong id="videoCount">০</strong><span>ভিডিও সংবাদ</span></div>
+<div class="stat"><strong id="sourceCount">০</strong><span>সংবাদসূত্র</span></div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showSection('all',this)">সব সংবাদ</button>
+<button onclick="showSection('news',this)">লিখিত সংবাদ</button>
+<button onclick="showSection('videos',this)">ভিডিও সংবাদ</button>
+<button onclick="showSection('tv',this)">টিভি চ্যানেল</button>
+</div>
+
+<section class="section" id="news">
+<h2 class="section-title">সর্বশেষ লিখিত সংবাদ</h2>
+<input class="search" id="newsSearch" placeholder="সংবাদ খুঁজুন..." oninput="renderNews()">
+<div class="status" id="newsStatus">সংবাদ সংগ্রহ করা হচ্ছে...</div>
+<div class="cards" id="newsCards"></div>
+</section>
+
+<section class="section" id="videos">
+<h2 class="section-title">ভিডিও সংবাদ</h2>
+<p class="status">সংযুক্ত ভিডিও সংবাদসূত্র থেকে পাওয়া খবর এখানে দেখানো হবে।</p>
+<div class="status" id="videoStatus">ভিডিও সংগ্রহ করা হচ্ছে...</div>
+<div class="cards" id="videoCards"></div>
+</section>
+
+<section class="section" id="tv">
+<h2 class="section-title">বাংলাদেশ ও আন্তর্জাতিক টিভি চ্যানেল</h2>
+<p class="status">অফিসিয়াল চ্যানেলের ভিডিও ও সংবাদ দেখতে চ্যানেলের লিংকে যান।</p>
+<div class="channels">
+<a class="channel" href="https://www.youtube.com/@jamunatvbd" target="_blank" rel="noopener">যমুনা টিভি<small>বাংলাদেশ · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@somoynews360" target="_blank" rel="noopener">সময় টিভি<small>বাংলাদেশ · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@atnnewsltd" target="_blank" rel="noopener">ATN News<small>বাংলাদেশ · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@EkattorTelevision" target="_blank" rel="noopener">একাত্তর টিভি<small>বাংলাদেশ · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@channel24digital" target="_blank" rel="noopener">Channel 24<small>বাংলাদেশ · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@BBCNews" target="_blank" rel="noopener">BBC News<small>আন্তর্জাতিক · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@aljazeeraenglish" target="_blank" rel="noopener">Al Jazeera English<small>আন্তর্জাতিক · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@dwnews" target="_blank" rel="noopener">DW News<small>আন্তর্জাতিক · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@FRANCE24English" target="_blank" rel="noopener">France 24<small>আন্তর্জাতিক · Official YouTube</small></a>
+<a class="channel" href="https://www.youtube.com/@SkyNews" target="_blank" rel="noopener">Sky News<small>আন্তর্জাতিক · Official YouTube</small></a>
+</div>
+</section>
+
+<section class="panel" id="editor">
+<h2>নিউজ এডিটর</h2>
+<p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। এই সংস্করণে খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
+
+<label>সংবাদ ID</label>
+<input id="editId" readonly placeholder="সংবাদ নির্বাচন করুন">
+
+<label>শিরোনাম</label>
+<input id="editTitle" placeholder="সংবাদের শিরোনাম">
+
+<label>সংক্ষিপ্ত বিবরণ</label>
+<textarea id="editSummary" placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
+
+<label>বিস্তারিত সংবাদ</label>
+<textarea id="editContent" placeholder="বিস্তারিত সংবাদ লিখুন"></textarea>
+
+<label>সংবাদমাধ্যম</label>
+<input id="editSource" placeholder="সংবাদসূত্র">
+
+<label>মূল সংবাদ লিংক</label>
+<input id="editUrl" placeholder="https://...">
+
+<label>বিভাগ</label>
+<select id="editCategory">
+<option>বাংলাদেশ</option>
+<option>আন্তর্জাতিক</option>
+<option>ব্যবসা</option>
+<option>প্রযুক্তি</option>
+<option>খেলাধুলা</option>
+<option>বিজ্ঞান</option>
+<option>বিনোদন</option>
+<option>সাধারণ সংবাদ</option>
+</select>
+
+<label>ছবির লিংক</label>
+<input id="editImage" placeholder="https://...">
+
+<label>ভিডিও লিংক</label>
+<input id="editVideo" placeholder="https://...">
+
+<div class="actions">
+<button onclick="saveLocalDraft()">খসড়া সংরক্ষণ</button>
+<button class="secondary" onclick="clearEditor()">খালি করুন</button>
+</div>
+<div class="status" id="editorStatus"></div>
+<div class="notice">
+প্রকাশ ও স্থায়ীভাবে সংরক্ষণের জন্য নিরাপদ Admin Login সংযোগ এখনো তৈরি করা বাকি। এই পৃষ্ঠায় গোপন Admin Token রাখা হয়নি।
+</div>
+</section>
+
+<div class="notice">
+<b>সংবাদ প্রকাশ নীতি:</b> সংবাদসূত্র ও মূল লিংক উল্লেখ করুন। অনুমতি ছাড়া অন্যের পূর্ণ প্রতিবেদন, ছবি বা ভিডিও কপি করে প্রকাশ করবেন না। ভিডিওর ক্ষেত্রে অফিসিয়াল লিংক বা অনুমোদিত এমবেড ব্যবহার করুন।
+</div>
+
 </main>
-<footer>© 2026 NEED NEWS · সবার প্রয়োজন, সঠিক সংবাদ</footer>
+
+<footer>
+<b>NEED NEWS</b><br>
+INTERNATIONAL NEWS NETWORK<br>
+© 2026 · সবার প্রয়োজন, সঠিক সংবাদ
+</footer>
+
 <script>
-function addDraft(){
- const h=document.getElementById('headline').value.trim();
- const s=document.getElementById('summary').value.trim();
- const source=document.getElementById('source').value.trim();
- const url=document.getElementById('url').value.trim();
- const msg=document.getElementById('draftMessage');
- if(!h||!s){msg.textContent='শিরোনাম ও বিবরণ লিখুন।';return;}
- const card=document.createElement('article');card.className='card';
- const body=document.createElement('div');body.className='cardbody';
- const meta=document.createElement('div');meta.className='meta';meta.textContent=source||'সম্পাদকের খসড়া';
- const title=document.createElement('h3');title.textContent=h;
- const desc=document.createElement('p');desc.textContent=s;
- body.append(meta,title,desc);
- if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='মূল সংবাদ দেখুন →';body.append(a);}
- card.append(body);document.getElementById('newsCards').prepend(card);
- msg.textContent='খসড়াটি এই পৃষ্ঠায় যোগ হয়েছে। এটি স্থায়ীভাবে সংরক্ষিত বা প্রকাশিত হয়নি।';
-}
-  // NEED NEWS: Live collected news
-const NEWS_API = "https://need-news-api.mdhossainhossain74608.workers.dev";
+const API="https://need-news-api.mdhossainhossain74608.workers.dev";
 
-async function loadCollectedNews() {
-  const container = document.getElementById("live-news");
+let allNews=[];
+let allVideos=[];
 
-  if (!container) return;
-
-  container.innerHTML = "সংবাদ লোড হচ্ছে...";
-
-  try {
-    const response = await fetch(NEWS_API + "/news");
-
-    if (!response.ok) throw new Error("API error");
-
-    const news = await response.json();
-
-    if (!news.length) {
-      container.innerHTML = "এখনো কোনো সংবাদ নেই।";
-      return;
-    }
-
-    container.innerHTML = news.map(item => `
-      <article class="news-card">
-        <h3>${escapeNews(item.title)}</h3>
-        <p>${escapeNews(item.summary || "")}</p>
-        <small>${escapeNews(item.source_name || "")}</small>
-        <p>
-          <a href="${safeNewsUrl(item.source_url)}"
-             target="_blank" rel="noopener noreferrer">
-             মূল সংবাদ দেখুন
-          </a>
-        </p>
-      </article>
-    `).join("");
-
-  } catch (error) {
-    container.textContent = "সংবাদ লোড করা যায়নি।";
-  }
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function escapeNews(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+function validUrl(v){
+ try{
+  const u=new URL(v);
+  return ["https:","http:"].includes(u.protocol)?u.href:"#";
+ }catch(e){return "#";}
 }
 
-function safeNewsUrl(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol)
-      ? escapeNews(url.href)
-      : "#";
-  } catch {
-    return "#";
-  }
+function showSection(id,btn){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ const sections={
+ all:["news","videos","tv"],
+ news:["news"],
+ videos:["videos"],
+ tv:["tv"]
+ };
+ ["news","videos","tv"].forEach(s=>{
+  document.getElementById(s).classList.toggle("hidden",!sections[id].includes(s));
+ });
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-  loadCollectedNews();
-});
+async function getData(path){
+ const r=await fetch(API+path);
+ if(!r.ok)throw new Error("API error");
+ const data=await r.json();
+ return Array.isArray(data)?data:[];
+}
+
+async function loadNews(){
+ const status=document.getElementById("newsStatus");
+ try{
+  allNews=await getData("/news");
+  document.getElementById("newsCount").textContent=allNews.length;
+  renderNews();
+  status.textContent=allNews.length+"টি সংবাদ পাওয়া গেছে।";
+ }catch(e){
+  status.textContent="সংবাদ লোড করা যায়নি।";
+ }
+}
+
+function renderNews(){
+ const q=(document.getElementById("newsSearch").value||"").toLowerCase();
+ const items=allNews.filter(n=>
+  String(n.title||"").toLowerCase().includes(q)||
+  String(n.summary||"").toLowerCase().includes(q)
+ );
+ const box=document.getElementById("newsCards");
+ if(!items.length){
+  box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";
+  return;
+ }
+ box.innerHTML=items.map(n=>{
+  const img=n.image_url?validUrl(n.image_url):"";
+  const url=validUrl(n.source_url);
+  return `<article class="card">
+   ${img!="#"&&img?`<img class="thumb" src="${esc(img)}" alt="">`:`<div class="placeholder">📰</div>`}
+   <div class="cardbody">
+    <div class="meta">${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div>
+    <h3>${esc(n.title)}</h3>
+    <p>${esc(n.summary||"বিস্তারিত বিবরণ নেই।")}</p>
+    <div class="actions">
+     <a href="${url}" target="_blank" rel="noopener">মূল সংবাদ দেখুন →</a>
+     <button onclick="editNews(${Number(n.id)})">সম্পাদনা</button>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+async function loadVideos(){
+ const status=document.getElementById("videoStatus");
+ try{
+  allVideos=await getData("/videos");
+  document.getElementById("videoCount").textContent=allVideos.length;
+  renderVideos();
+  status.textContent=allVideos.length+"টি ভিডিও সংবাদ পাওয়া গেছে।";
+ }catch(e){
+  status.textContent="ভিডিও সংবাদ এখন পাওয়া যাচ্ছে না।";
+ }
+}
+
+function renderVideos(){
+ const box=document.getElementById("videoCards");
+ if(!allVideos.length){
+  box.innerHTML="<p>এখনো ভিডিও সংবাদ পাওয়া যায়নি।</p>";
+  return;
+ }
+ box.innerHTML=allVideos.map(v=>{
+  const title=v.title||v.video_title||"ভিডিও সংবাদ";
+  const source=v.source_name||v.channel_name||v.channel||"ভিডিও সূত্র";
+  const link=validUrl(v.video_url||v.url||v.link||v.source_url);
+  return `<article class="card">
+   <div class="placeholder">▶️</div>
+   <div class="cardbody">
+    <div class="meta">${esc(source)}</div>
+    <h3>${esc(title)}</h3>
+    <p>${esc(v.summary||v.description||"অফিসিয়াল ভিডিও সংবাদ দেখতে লিংকে যান।")}</p>
+    <a href="${link}" target="_blank" rel="noopener">ভিডিও দেখুন →</a>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+function editNews(id){
+ const n=allNews.find(x=>Number(x.id)===Number(id));
+ if(!n)return;
+ document.getElementById("editId").value=n.id||"";
+ document.getElementById("editTitle").value=n.title||"";
+ document.getElementById("editSummary").value=n.summary||"";
+ document.getElementById("editContent").value=n.content||"";
+ document.getElementById("editSource").value=n.source_name||"";
+ document.getElementById("editUrl").value=n.source_url||"";
+ document.getElementById("editCategory").value=n.category||"সাধারণ সংবাদ";
+ document.getElementById("editImage").value=n.image_url||"";
+ document.getElementById("editVideo").value=n.video_url||"";
+ document.getElementById("editorStatus").textContent="সংবাদটি সম্পাদনার জন্য খোলা হয়েছে।";
+ document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+
+function saveLocalDraft(){
+ const id=document.getElementById("editId").value;
+ if(!document.getElementById("editTitle").value.trim()){
+  document.getElementById("editorStatus").textContent="শিরোনাম লিখুন।";
+  return;
+ }
+ const draft={
+  id,
+  title:document.getElementById("editTitle").value,
+  summary:document.getElementById("editSummary").value,
+  content:document.getElementById("editContent").value,
+  source_name:document.getElementById("editSource").value,
+  source_url:document.getElementById("editUrl").value,
+  category:document.getElementById("editCategory").value,
+  image_url:document.getElementById("editImage").value,
+  video_url:document.getElementById("editVideo").value
+ };
+ try{
+  const drafts=JSON.parse(localStorage.getItem("needNewsDrafts")||"[]");
+  drafts.push(draft);
+  localStorage.setItem("needNewsDrafts",JSON.stringify(drafts));
+  document.getElementById("editorStatus").textContent=
+   "খসড়া এই ব্রাউজারে সংরক্ষিত হয়েছে। ডেটাবেসে এখনো পাঠানো হয়নি।";
+ }catch(e){
+  document.getElementById("editorStatus").textContent="খসড়া সংরক্ষণ করা যায়নি।";
+ }
+}
+
+function clearEditor(){
+ ["editId","editTitle","editSummary","editContent","editSource",
+ "editUrl","editImage","editVideo"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("editorStatus").textContent="";
+}
+
+async function loadSources(){
+ try{
+  const data=await getData("/sources");
+  document.getElementById("sourceCount").textContent=data.length;
+ }catch(e){
+  document.getElementById("sourceCount").textContent="—";
+ }
+}
+
+loadNews();
+loadVideos();
+loadSources();
 </script>
-  <section id="live-news">
-  <h2>সর্বশেষ সংগৃহীত সংবাদ</h2>
-  <p>সংবাদ লোড হচ্ছে...</p>
-</section>
 </body>
 </html>
