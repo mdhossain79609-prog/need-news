@@ -83,6 +83,20 @@ padding:25px;text-align:center;font-size:13px}
 .brand{font-size:25px}
 .channels{grid-template-columns:1fr}
 }
+ 
+#pictureStudio,#videoStudio{
+ scroll-margin-top:15px;
+}
+#pictureCanvas,#videoCanvas{
+ display:block;
+ max-width:100%;
+ height:auto;
+ border:1px solid #ccd6e3;
+}
+#pictureStudio button,#videoStudio button{
+ margin-right:5px;
+ margin-bottom:5px;
+}
 </style>
 </head>
 <body>
@@ -163,6 +177,87 @@ padding:25px;text-align:center;font-size:13px}
 <button class="red" onclick="goBackToNews()" style="width:100%;font-size:16px;padding:15px;">
 ← সংবাদ তালিকায় ফিরে যান
 </button>
+
+<section class="panel" id="pictureStudio">
+<h2>🖼️ NEED NEWS — Picture Studio</h2>
+<p>গ্যালারি থেকে ছবি নিয়ে সংবাদ পোস্ট তৈরি করুন।</p>
+
+<label>গ্যালারি থেকে ব্যাকগ্রাউন্ড ছবি নিন</label>
+<input type="file" id="pictureFile" accept="image/*">
+
+<label>ডিজাইন নির্বাচন</label>
+<select id="pictureDesign" onchange="drawPicture()">
+<option value="blue">নীল আন্তর্জাতিক</option>
+<option value="red">লাল ব্রেকিং নিউজ</option>
+<option value="green">বাংলাদেশ সংবাদ</option>
+<option value="dark">ডার্ক প্রিমিয়াম</option>
+</select>
+
+<label>সংবাদের শিরোনাম</label>
+<textarea id="pictureTitle" oninput="drawPicture()" placeholder="সংবাদের শিরোনাম"></textarea>
+
+<label>সংক্ষিপ্ত বিবরণ</label>
+<textarea id="pictureText" oninput="drawPicture()" placeholder="সংবাদের বিবরণ"></textarea>
+
+<canvas id="pictureCanvas" width="1080" height="1080"
+style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
+
+<button onclick="downloadPicture()">ছবি PNG হিসেবে সংরক্ষণ</button>
+<div class="status" id="pictureStatus"></div>
+</section>
+
+<section class="panel" id="videoStudio">
+<h2>🎬 NEED NEWS — Video Studio</h2>
+<p>ছবি অথবা ভিডিওর দৃশ্য ব্যবহার করে সংবাদ ভিডিও তৈরি করুন।</p>
+
+<label>গ্যালারি থেকে ব্যাকগ্রাউন্ড ছবি</label>
+<input type="file" id="videoImageFile" accept="image/*">
+
+<label>অথবা গ্যালারি থেকে ভিডিও</label>
+<input type="file" id="videoBackgroundFile" accept="video/*">
+
+<video id="backgroundVideo" muted playsinline
+style="display:none"></video>
+
+<button class="secondary" onclick="captureVideoFrame()">
+ভিডিও থেকে বর্তমান দৃশ্য ছবি হিসেবে নিন
+</button>
+
+<label>ভিডিও ডিজাইন</label>
+<select id="videoDesign">
+<option value="blue">নীল আন্তর্জাতিক</option>
+<option value="red">ব্রেকিং নিউজ</option>
+<option value="gold">গোল্ড প্রিমিয়াম</option>
+<option value="dark">ডার্ক নিউজ</option>
+</select>
+
+<label>ভিডিওর শিরোনাম</label>
+<textarea id="videoTitle" placeholder="সংবাদের শিরোনাম"></textarea>
+
+<label>ভিডিওতে দেখানোর লেখা</label>
+<textarea id="videoText" placeholder="সংবাদের বিবরণ"></textarea>
+
+<label>ভিডিওর সময়</label>
+<select id="videoDuration">
+<option value="10">১০ সেকেন্ড</option>
+<option value="15">১৫ সেকেন্ড</option>
+<option value="20">২০ সেকেন্ড</option>
+</select>
+
+<label>লেখা প্রকাশের ধরন</label>
+<select id="videoAnimation">
+<option value="letter">একটি একটি অক্ষর</option>
+<option value="float">ভেসে উঠবে</option>
+<option value="fade">ধীরে প্রকাশ</option>
+</select>
+
+<canvas id="videoCanvas" width="1280" height="720"
+style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
+
+<button onclick="startVideoPreview()">ভিডিও প্রিভিউ</button>
+<button class="red" onclick="recordNewsVideo()">ভিডিও তৈরি করুন</button>
+<div class="status" id="videoStatus"></div>
+</section>
 
 <h2>নিউজ এডিটর</h2>
 <p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। এই সংস্করণে খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
@@ -498,6 +593,265 @@ async function saveToDatabase(){
   status.textContent="সমস্যা: "+error.message;
  }
 }
+ 
+let pictureBackground=null;
+let videoBackground=null;
+let videoTimer=null;
+
+function readImage(file,callback){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>callback(img);
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+document.getElementById("pictureFile").addEventListener("change",e=>{
+ readImage(e.target.files[0],img=>{
+  pictureBackground=img;
+  drawPicture();
+ });
+});
+
+document.getElementById("videoImageFile").addEventListener("change",e=>{
+ readImage(e.target.files[0],img=>{
+  videoBackground=img;
+  drawVideoFrame();
+ });
+});
+
+document.getElementById("pictureDesign").addEventListener("change",drawPicture);
+
+function coverImage(ctx,img,w,h){
+ if(!img)return;
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale,sh=h/scale;
+ ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,w,h);
+}
+
+function designColors(type){
+ return {
+  blue:["#062b68","#087bd5"],
+  red:["#780b18","#ed2637"],
+  green:["#064b36","#168c56"],
+  dark:["#080d19","#28344d"],
+  gold:["#38240a","#b88a28"]
+ }[type]||["#062b68","#087bd5"];
+}
+
+function drawPicture(){
+ const c=document.getElementById("pictureCanvas");
+ const ctx=c.getContext("2d");
+ const colors=designColors(document.getElementById("pictureDesign").value);
+
+ if(pictureBackground){
+  coverImage(ctx,pictureBackground,c.width,c.height);
+ }else{
+  const g=ctx.createLinearGradient(0,0,c.width,c.height);
+  g.addColorStop(0,colors[0]);
+  g.addColorStop(1,colors[1]);
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,c.width,c.height);
+ }
+
+ ctx.fillStyle="rgba(5,15,40,.72)";
+ ctx.fillRect(0,650,1080,430);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 65px sans-serif";
+ ctx.fillText("NEED NEWS",55,90);
+
+ ctx.fillStyle="#ff3949";
+ ctx.fillRect(55,115,300,12);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 54px sans-serif";
+ drawWrapped(ctx,document.getElementById("pictureTitle").value||"সংবাদের শিরোনাম",55,755,950,75,3);
+
+ ctx.font="32px sans-serif";
+ drawWrapped(ctx,document.getElementById("pictureText").value||"সবার প্রয়োজনে, সঠিক সংবাদ।",55,930,950,48,2);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 25px sans-serif";
+ ctx.fillText("সবার প্রয়োজনে, সঠিক সংবাদ।",55,1040);
+}
+
+function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+ const words=String(text).split(/\s+/);
+ let line="",lines=0;
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   ctx.fillText(line,x,y);
+   y+=lineHeight;
+   lines++;
+   line=word;
+   if(lines>=maxLines-1)break;
+  }else line=test;
+ }
+ if(line)ctx.fillText(line,x,y);
+}
+
+function downloadPicture(){
+ drawPicture();
+ const a=document.createElement("a");
+ a.download="NEED-NEWS-POST.png";
+ a.href=document.getElementById("pictureCanvas").toDataURL("image/png");
+ a.click();
+ document.getElementById("pictureStatus").textContent="ছবি সংরক্ষণের জন্য প্রস্তুত।";
+}
+
+document.getElementById("videoBackgroundFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const video=document.getElementById("backgroundVideo");
+ video.src=URL.createObjectURL(file);
+ video.load();
+ video.onloadeddata=()=>{
+  video.currentTime=0;
+  video.play().then(()=>video.pause()).catch(()=>{});
+  videoBackground=video;
+  drawVideoFrame();
+ };
+});
+
+function captureVideoFrame(){
+ const video=document.getElementById("backgroundVideo");
+ if(!video.src||!video.videoWidth){
+  document.getElementById("videoStatus").textContent="আগে একটি ভিডিও নির্বাচন করুন।";
+  return;
+ }
+ video.pause();
+ videoBackground=video;
+ drawVideoFrame();
+ document.getElementById("videoStatus").textContent="ভিডিওর দৃশ্য ব্যাকগ্রাউন্ড হিসেবে নেওয়া হয়েছে।";
+}
+
+function drawVideoFrame(progress=1){
+ const c=document.getElementById("videoCanvas");
+ const ctx=c.getContext("2d");
+ const colors=designColors(document.getElementById("videoDesign").value);
+
+ if(videoBackground){
+  if(videoBackground.videoWidth){
+   coverImage(ctx,videoBackground,c.width,c.height);
+  }else{
+   coverImage(ctx,videoBackground,c.width,c.height);
+  }
+ }else{
+  const g=ctx.createLinearGradient(0,0,c.width,c.height);
+  g.addColorStop(0,colors[0]);
+  g.addColorStop(1,colors[1]);
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,c.width,c.height);
+ }
+
+ ctx.fillStyle="rgba(0,0,0,.55)";
+ ctx.fillRect(0,0,c.width,c.height);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 65px sans-serif";
+ ctx.fillText("NEED NEWS",65,100);
+
+ ctx.fillStyle="#ff3445";
+ ctx.fillRect(65,125,350,12);
+
+ const title=document.getElementById("videoTitle").value||"আজকের গুরুত্বপূর্ণ সংবাদ";
+ const description=document.getElementById("videoText").value||"সবার প্রয়োজনে, সঠিক সংবাদ।";
+ const animation=document.getElementById("videoAnimation").value;
+
+ let shown=title;
+ if(animation==="letter"){
+  shown=title.slice(0,Math.ceil(title.length*progress));
+ }
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#fff";
+ ctx.font="bold 66px sans-serif";
+ drawWrapped(ctx,shown,640,330,1120,90,2);
+
+ ctx.font="38px sans-serif";
+ ctx.fillStyle="#ffe08a";
+ ctx.globalAlpha=animation==="fade"?progress:1;
+ drawWrapped(ctx,description,640,490,1100,55,3);
+ ctx.globalAlpha=1;
+ ctx.textAlign="left";
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 28px sans-serif";
+ ctx.fillText("সবার প্রয়োজনে, সঠিক সংবাদ।",65,670);
+}
+
+document.getElementById("videoDesign").addEventListener("change",()=>drawVideoFrame());
+
+function startVideoPreview(){
+ if(videoTimer)clearInterval(videoTimer);
+ const duration=Number(document.getElementById("videoDuration").value);
+ const start=Date.now();
+ videoTimer=setInterval(()=>{
+  const p=Math.min(1,(Date.now()-start)/(duration*1000));
+  drawVideoFrame(p);
+  if(p>=1){
+   clearInterval(videoTimer);
+   videoTimer=null;
+  }
+ },100);
+ document.getElementById("videoStatus").textContent="ভিডিও প্রিভিউ চলছে।";
+}
+
+async function recordNewsVideo(){
+ const c=document.getElementById("videoCanvas");
+ if(!c.captureStream||!window.MediaRecorder){
+  document.getElementById("videoStatus").textContent="এই ব্রাউজারে ভিডিও তৈরি সমর্থিত নয়।";
+  return;
+ }
+
+ const duration=Number(document.getElementById("videoDuration").value);
+ const stream=c.captureStream(30);
+ let recorder;
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:"video/webm"});
+ }catch(e){
+  recorder=new MediaRecorder(stream);
+ }
+
+ const chunks=[];
+ recorder.ondataavailable=e=>{
+  if(e.data.size)chunks.push(e.data);
+ };
+ recorder.onstop=()=>{
+  const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NEED-NEWS-VIDEO.webm";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  stream.getTracks().forEach(t=>t.stop());
+  document.getElementById("videoStatus").textContent="ভিডিও তৈরি হয়েছে।";
+ };
+
+ drawVideoFrame(0);
+ recorder.start();
+
+ const start=Date.now();
+ const timer=setInterval(()=>{
+  const p=Math.min(1,(Date.now()-start)/(duration*1000));
+  drawVideoFrame(p);
+  if(p>=1){
+   clearInterval(timer);
+   recorder.stop();
+  }
+ },100);
+
+ document.getElementById("videoStatus").textContent="ভিডিও তৈরি হচ্ছে। এই সময় পেজ বন্ধ করবেন না।";
+}
+
+drawPicture();
+drawVideoFrame();
 </script>
 </body>
 </html>
