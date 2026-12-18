@@ -164,7 +164,8 @@ padding:25px;text-align:center;font-size:13px}
 <p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। এই সংস্করণে খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
 
 <label>সংবাদ ID</label>
-<input id="editId" readonly placeholder="সংবাদ নির্বাচন করুন">
+<input id="editId" type="number" placeholder="সংবাদ ID লিখুন">
+<button type="button" class="secondary" onclick="loadNewsById()">এই ID-এর সংবাদ খুঁজুন</button>
 
 <label>শিরোনাম</label>
 <input id="editTitle" placeholder="সংবাদের শিরোনাম">
@@ -226,7 +227,7 @@ const API="https://need-news-api.mdhossainhossain74608.workers.dev";
 
 let allNews=[];
 let allVideos=[];
-
+let lastEditedNewsId=null;
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -287,7 +288,7 @@ function renderNews(){
  box.innerHTML=items.map(n=>{
   const img=n.image_url?validUrl(n.image_url):"";
   const url=validUrl(n.source_url);
-  return `<article class="card">
+  return `<article class="card" id="news-card-${Number(n.id)}">
    ${img!="#"&&img?`<img class="thumb" src="${esc(img)}" alt="">`:`<div class="placeholder">📰</div>`}
    <div class="cardbody">
     <div class="meta">${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div>
@@ -335,10 +336,27 @@ function renderVideos(){
   </article>`;
  }).join("");
 }
+function loadNewsById(){
+ const id=Number(document.getElementById("editId").value);
 
+ if(!Number.isInteger(id)||id<1){
+  document.getElementById("editorStatus").textContent="সঠিক সংবাদ ID লিখুন।";
+  return;
+ }
+
+ const news=allNews.find(n=>Number(n.id)===id);
+
+ if(!news){
+  document.getElementById("editorStatus").textContent="এই ID-এর সংবাদ পাওয়া যায়নি।";
+  return;
+ }
+
+ editNews(id);
+}
 function editNews(id){
  const n=allNews.find(x=>Number(x.id)===Number(id));
  if(!n)return;
+ lastEditedNewsId=Number(id);
  document.getElementById("editId").value=n.id||"";
  document.getElementById("editTitle").value=n.title||"";
  document.getElementById("editSummary").value=n.summary||"";
@@ -400,10 +418,22 @@ async function loadSources(){
 loadNews();
 loadVideos();
 loadSources();
- function goBackToNews(){
-  document.getElementById("news").scrollIntoView({
-    behavior:"smooth"
+function goBackToNews(){
+ const card=lastEditedNewsId
+  ?document.getElementById("news-card-"+lastEditedNewsId)
+  :null;
+
+ if(card){
+  card.scrollIntoView({
+   behavior:"smooth",
+   block:"center"
   });
+ }else{
+  document.getElementById("news").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+ }
 }
 </script>
 </body>
