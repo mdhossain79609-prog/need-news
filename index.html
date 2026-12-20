@@ -318,6 +318,9 @@ style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canva
 
 <div class="actions">
 <button onclick="saveToDatabase()">ডেটাবেসে সংরক্ষণ</button>
+ <button class="red" onclick="publishToFacebook()">
+  📘 Facebook-এ প্রকাশ করুন
+</button>
 <button class="secondary" onclick="saveLocalDraft()">স্থানীয় খসড়া</button>
 <button class="secondary" onclick="clearEditor()">খালি করুন</button>
 </div>
@@ -948,6 +951,68 @@ function showLatestNews(){
     .scrollIntoView({behavior:"smooth",block:"center"});
   }
  },400);
+}
+ async function publishToFacebook(){
+ const token=document.getElementById("adminToken").value.trim();
+ const id=Number(document.getElementById("editId").value);
+ const status=document.getElementById("editorStatus");
+
+ if(!token){
+  status.textContent="Admin Token লিখুন।";
+  return;
+ }
+
+ if(!Number.isInteger(id)||id<1){
+  status.textContent="সঠিক সংবাদ ID লিখুন।";
+  return;
+ }
+
+ if(!confirm("এই সংবাদটি Facebook Page-এ প্রকাশ করবেন?")){
+  return;
+ }
+
+ const headers={
+  "Content-Type":"application/json",
+  "Authorization":"Bearer "+token
+ };
+
+ status.textContent="প্রকাশের প্রস্তুতি চলছে...";
+
+ try{
+  // প্রথমে ওয়েবসাইটে সংবাদ অনুমোদন
+  const approve=await fetch(API+"/news/publish",{
+   method:"POST",
+   headers,
+   body:JSON.stringify({id})
+  });
+
+  const approved=await approve.json();
+
+  if(!approve.ok){
+   throw new Error(approved.error||"সংবাদ অনুমোদন হয়নি");
+  }
+
+  status.textContent="Facebook-এ পাঠানো হচ্ছে...";
+
+  // এরপর Facebook Page-এ প্রকাশ
+  const response=await fetch(API+"/facebook/publish",{
+   method:"POST",
+   headers,
+   body:JSON.stringify({id})
+  });
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error||"Facebook প্রকাশ ব্যর্থ");
+  }
+
+  status.textContent=
+   "সফল! Facebook-এ প্রকাশ হয়েছে। Post ID: "+result.postId;
+
+ }catch(error){
+  status.textContent="প্রকাশের সমস্যা: "+error.message;
+ }
 }
 </script>
 </body>
