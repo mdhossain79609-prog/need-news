@@ -636,10 +636,10 @@ async function saveToDatabase(){
   status.textContent="সমস্যা: "+error.message;
  }
 }
- 
+
+
 let pictureBackground=null;
-let videoBackground=null;
-let videoTimer=null;
+let pictureLogo=null;
 
 function readImage(file,callback){
  if(!file)return;
@@ -659,107 +659,257 @@ document.getElementById("pictureFile").addEventListener("change",e=>{
  });
 });
 
-document.getElementById("videoImageFile").addEventListener("change",e=>{
+document.getElementById("pictureLogoFile").addEventListener("change",e=>{
  readImage(e.target.files[0],img=>{
-  videoBackground=img;
-  drawVideoFrame();
+  pictureLogo=img;
+  drawPicture();
  });
 });
 
-document.getElementById("pictureDesign").addEventListener("change",drawPicture);
-
-function coverImage(ctx,img,w,h){
+function coverImage(ctx,img,x,y,w,h){
  if(!img)return;
  const scale=Math.max(w/img.width,h/img.height);
  const sw=w/scale,sh=h/scale;
- ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,w,h);
+ ctx.drawImage(img,
+  (img.width-sw)/2,(img.height-sh)/2,
+  sw,sh,x,y,w,h);
 }
 
-function designColors(type){
- return {
-  blue:["#062b68","#087bd5"],
-  red:["#780b18","#ed2637"],
-  green:["#064b36","#168c56"],
-  dark:["#080d19","#28344d"],
-  gold:["#38240a","#b88a28"]
- }[type]||["#062b68","#087bd5"];
+function roundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,r);
+}
+
+function drawCenteredText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+ const words=String(text||"").split(/\s+/);
+ let line="",lines=0;
+ const output=[];
+
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth && line){
+   output.push(line);
+   line=word;
+   if(output.length>=maxLines)break;
+  }else{
+   line=test;
+  }
+ }
+
+ if(output.length<maxLines && line)output.push(line);
+
+ output.forEach((t,i)=>{
+  ctx.fillText(t,x,y+i*lineHeight);
+ });
 }
 
 function drawPicture(){
  const c=document.getElementById("pictureCanvas");
+ if(!c)return;
+
  const ctx=c.getContext("2d");
- const colors=designColors(document.getElementById("pictureDesign").value);
+ const W=1080,H=1350;
 
- if(pictureBackground){
-  coverImage(ctx,pictureBackground,c.width,c.height);
+ // সম্পূর্ণ ব্যাকগ্রাউন্ড
+ const bg=ctx.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,"#052b72");
+ bg.addColorStop(1,"#087ee4");
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,W,H);
+
+ // উপরের নিউজ হেডার
+ const header=ctx.createLinearGradient(0,0,W,300);
+ header.addColorStop(0,"#001b59");
+ header.addColorStop(.5,"#0759c8");
+ header.addColorStop(1,"#00164b");
+ ctx.fillStyle=header;
+ ctx.fillRect(0,0,W,300);
+
+ // গ্লোবের মতো বৃত্তাকার চিহ্ন
+ ctx.save();
+ ctx.shadowColor="#00d9ff";
+ ctx.shadowBlur=25;
+ ctx.beginPath();
+ ctx.arc(145,135,95,0,Math.PI*2);
+ ctx.fillStyle="#087bd5";
+ ctx.fill();
+ ctx.restore();
+
+ ctx.strokeStyle="#a5f5ff";
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.arc(145,135,95,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 115px Arial,sans-serif";
+ ctx.textAlign="center";
+ ctx.fillText("🌐",145,175);
+
+ // লোগো
+ if(pictureLogo){
+  ctx.drawImage(pictureLogo,270,35,760,170);
  }else{
-  const g=ctx.createLinearGradient(0,0,c.width,c.height);
-  g.addColorStop(0,colors[0]);
-  g.addColorStop(1,colors[1]);
+  ctx.textAlign="left";
+  ctx.font="italic 900 112px Arial,sans-serif";
+  ctx.fillStyle="#fff";
+  ctx.fillText("NEED",290,130);
+
+  ctx.font="italic 900 112px Arial,sans-serif";
+  ctx.fillStyle="#ff2638";
+  ctx.fillText("NEWS",290,235);
+ }
+
+ ctx.textAlign="center";
+ ctx.font="bold 31px sans-serif";
+ ctx.fillStyle="#fff";
+ ctx.fillText("সবার প্রয়োজনে, সঠিক সংবাদ।",650,275);
+
+ // ক্যাটাগরি বার
+ ctx.fillStyle="#061d50";
+ ctx.fillRect(0,300,W,75);
+
+ const categories=["▶ LIVE NEWS","🌐 বাংলাদেশ","🌍 World News","🏆 Sports","💻 Tech","♥ Health","▣ Education"];
+ ctx.font="bold 23px sans-serif";
+ ctx.fillStyle="#fff";
+
+ categories.forEach((item,i)=>{
+  const x=(i+.5)*(W/categories.length);
+  ctx.fillText(item,x,345);
+  if(i>0){
+   ctx.fillStyle="#7ca7e5";
+   ctx.fillRect(i*(W/categories.length),315,2,45);
+   ctx.fillStyle="#fff";
+  }
+ });
+
+ // খবরের ছবি
+ if(pictureBackground){
+  coverImage(ctx,pictureBackground,0,375,W,465);
+ }else{
+  const g=ctx.createLinearGradient(0,375,W,840);
+  g.addColorStop(0,"#8ecbfa");
+  g.addColorStop(1,"#174e83");
   ctx.fillStyle=g;
-  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillRect(0,375,W,465);
+  ctx.fillStyle="#fff";
+  ctx.font="bold 60px sans-serif";
+  ctx.fillText("সংবাদের ছবি এখানে",540,625);
  }
 
- ctx.fillStyle="rgba(5,15,40,.72)";
- ctx.fillRect(0,650,1080,430);
+ // শিরোনাম অংশ
+ const panel=ctx.createLinearGradient(0,840,0,1195);
+ panel.addColorStop(0,"#003b28");
+ panel.addColorStop(1,"#002e25");
+ ctx.fillStyle=panel;
+ ctx.fillRect(0,840,W,355);
 
- ctx.fillStyle="#fff";
+ ctx.strokeStyle="#00e0a0";
+ ctx.lineWidth=7;
+ ctx.beginPath();
+ ctx.moveTo(0,840);
+ ctx.lineTo(W,840);
+ ctx.stroke();
+
+ const title=document.getElementById("pictureTitle").value.trim()
+  ||"সংবাদের শিরোনাম এখানে";
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#ffb6d0";
  ctx.font="bold 65px sans-serif";
- ctx.fillText("NEED NEWS",55,90);
-
- ctx.fillStyle="#ff3949";
- ctx.fillRect(55,115,300,12);
+ drawCenteredText(ctx,title,540,930,990,82,3);
 
  ctx.fillStyle="#fff";
- ctx.font="bold 54px sans-serif";
- drawWrapped(ctx,document.getElementById("pictureTitle").value||"সংবাদের শিরোনাম",55,755,950,75,3);
+ ctx.font="bold 34px sans-serif";
+ const summary=document.getElementById("pictureText").value.trim()
+  ||"সর্বশেষ খবর জানতে বিস্তারিত দেখুন";
+ drawCenteredText(ctx,summary,540,1120,950,48,2);
 
- ctx.font="32px sans-serif";
- drawWrapped(ctx,document.getElementById("pictureText").value||"সবার প্রয়োজনে, সঠিক সংবাদ।",55,930,950,48,2);
+ // নিচের বাটনের ব্যাকগ্রাউন্ড
+ const footer=ctx.createLinearGradient(0,1195,0,1350);
+ footer.addColorStop(0,"#18c9cf");
+ footer.addColorStop(1,"#007ce5");
+ ctx.fillStyle=footer;
+ ctx.fillRect(0,1195,W,155);
+
+ // লাল বিস্তারিত বাটন
+ ctx.save();
+ ctx.shadowColor="#001b45";
+ ctx.shadowBlur=18;
+ ctx.shadowOffsetY=8;
+
+ roundRect(ctx,105,1210,870,120,48);
+ const buttonGradient=ctx.createLinearGradient(0,1210,0,1330);
+ buttonGradient.addColorStop(0,"#ff3b30");
+ buttonGradient.addColorStop(1,"#c90013");
+ ctx.fillStyle=buttonGradient;
+ ctx.fill();
+ ctx.restore();
+
+ ctx.strokeStyle="#ffdb22";
+ ctx.lineWidth=8;
+ roundRect(ctx,105,1210,870,120,48);
+ ctx.stroke();
 
  ctx.fillStyle="#fff";
- ctx.font="bold 25px sans-serif";
- ctx.fillText("সবার প্রয়োজনে, সঠিক সংবাদ।",55,1040);
-}
-
-function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,maxLines){
- const words=String(text).split(/\s+/);
- let line="",lines=0;
- for(const word of words){
-  const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>maxWidth&&line){
-   ctx.fillText(line,x,y);
-   y+=lineHeight;
-   lines++;
-   line=word;
-   if(lines>=maxLines-1)break;
-  }else line=test;
- }
- if(line)ctx.fillText(line,x,y);
+ ctx.font="bold 78px sans-serif";
+ ctx.textAlign="center";
+ ctx.fillText("বিস্তারিত দেখুন  ❯",540,1300);
 }
 
 function downloadPicture(){
  drawPicture();
- const a=document.createElement("a");
- a.download="NEED-NEWS-POST.png";
- a.href=document.getElementById("pictureCanvas").toDataURL("image/png");
- a.click();
- document.getElementById("pictureStatus").textContent="ছবি সংরক্ষণের জন্য প্রস্তুত।";
+
+ const c=document.getElementById("pictureCanvas");
+ c.toBlob(blob=>{
+  if(!blob){
+   document.getElementById("pictureStatus").textContent=
+    "ছবি তৈরি করা যায়নি।";
+   return;
+  }
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NEED-NEWS-FACEBOOK-THUMBNAIL.png";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+  document.getElementById("pictureStatus").textContent=
+   "Facebook Thumbnail তৈরি হয়েছে।";
+ },"image/png");
 }
 
-document.getElementById("videoBackgroundFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- const video=document.getElementById("backgroundVideo");
- video.src=URL.createObjectURL(file);
- video.load();
- video.onloadeddata=()=>{
-  video.currentTime=0;
-  video.play().then(()=>video.pause()).catch(()=>{});
-  videoBackground=video;
-  drawVideoFrame();
- };
-});
+async function copyPictureCaption(){
+ const title=document.getElementById("pictureTitle").value.trim();
+ const url=document.getElementById("pictureArticleUrl").value.trim();
+ const summary=document.getElementById("pictureText").value.trim();
+
+ if(!title){
+  alert("প্রথমে সংবাদের শিরোনাম লিখুন।");
+  return;
+ }
+
+ if(!url || !/^https?:\/\//i.test(url)){
+  alert("সম্পূর্ণ খবরের সঠিক ওয়েবসাইট লিংক দিন।");
+  return;
+ }
+
+ const caption=title+"\n\n"+summary+
+  "\n\nবিস্তারিত পড়ুন: "+url+
+  "\n\nNEED NEWS — সবার প্রয়োজনে, সঠিক সংবাদ।";
+
+ try{
+  await navigator.clipboard.writeText(caption);
+  document.getElementById("pictureStatus").textContent=
+   "Facebook পোস্টের লেখা ও খবরের লিংক কপি হয়েছে।";
+ }catch(e){
+  document.getElementById("pictureStatus").textContent=
+   "কপি করা যায়নি। ব্রাউজারের Clipboard অনুমতি পরীক্ষা করুন।";
+ }
+}
+
+drawPicture();
 
 function captureVideoFrame(){
  const video=document.getElementById("backgroundVideo");
