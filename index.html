@@ -190,19 +190,42 @@ padding:25px;text-align:center;font-size:13px}
 </button>
 
 <section class="panel" id="pictureStudio">
-<h2>🖼️ NEED NEWS — Picture Studio</h2>
-<p>গ্যালারি থেকে ছবি নিয়ে সংবাদ পোস্ট তৈরি করুন।</p>
+<h2>📰 NEED NEWS — Facebook Thumbnail Studio</h2>
+<p>Facebook-এর জন্য একই স্থায়ী ডিজাইনে সংবাদ পোস্ট তৈরি করুন।</p>
 
-<label>গ্যালারি থেকে ব্যাকগ্রাউন্ড ছবি নিন</label>
+<label>লোগো নির্বাচন (ঐচ্ছিক)</label>
+<input type="file" id="pictureLogoFile" accept="image/*">
+
+<label>সংবাদের ছবি গ্যালারি থেকে নিন</label>
 <input type="file" id="pictureFile" accept="image/*">
 
-<label>ডিজাইন নির্বাচন</label>
-<select id="pictureDesign" onchange="drawPicture()">
-<option value="blue">নীল আন্তর্জাতিক</option>
-<option value="red">লাল ব্রেকিং নিউজ</option>
-<option value="green">বাংলাদেশ সংবাদ</option>
-<option value="dark">ডার্ক প্রিমিয়াম</option>
-</select>
+<label>সংবাদের শিরোনাম</label>
+<textarea id="pictureTitle" oninput="drawPicture()" placeholder="এখানে সংবাদ শিরোনাম লিখুন"></textarea>
+
+<label>সংক্ষিপ্ত বিবরণ</label>
+<textarea id="pictureText" oninput="drawPicture()" placeholder="সংবাদের সংক্ষিপ্ত বিবরণ লিখুন"></textarea>
+
+<label>সম্পূর্ণ খবরের ওয়েবসাইট লিংক</label>
+<input id="pictureArticleUrl" type="url" placeholder="https://example.com/news/123">
+
+<div style="background:#eaf2ff;padding:10px;border-radius:8px;margin-top:15px">
+<b>লাইভ ডিজাইন প্রিভিউ</b>
+<p style="font-size:12px">নিচের ছবিটি Facebook পোস্টের থাম্বনেইল হিসেবে ব্যবহার হবে।</p>
+</div>
+
+<canvas id="pictureCanvas" width="1080" height="1350"
+style="width:100%;height:auto;background:#102b57;border-radius:8px;margin-top:12px"></canvas>
+
+<button onclick="downloadPicture()" style="width:100%">
+📥 Facebook Thumbnail PNG সংরক্ষণ
+</button>
+
+<button class="secondary" onclick="copyPictureCaption()" style="width:100%">
+🔗 Facebook পোস্টের লেখা ও লিংক কপি
+</button>
+
+<div class="status" id="pictureStatus"></div>
+</section>
 
 <label>সংবাদের শিরোনাম</label>
 <textarea id="pictureTitle" oninput="drawPicture()" placeholder="সংবাদের শিরোনাম"></textarea>
