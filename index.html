@@ -32,8 +32,8 @@ label{display:block;font-weight:700;margin:12px 0 5px}.panel{padding:18px;margin
 .channel{background:white;border:1px solid var(--border);border-radius:10px;padding:13px;text-decoration:none;color:var(--navy);font-weight:800}.channel small{display:block;color:var(--muted);font-weight:400}
 .news-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.news-row-main{min-width:0;flex:1}.news-row h3{font-size:16px;line-height:1.55;margin:5px 0 2px}.fb-published{display:inline-block;background:#e7f7ed;color:#176b35;border:1px solid #b9e3c5;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:800;margin-top:7px}.fb-not-published{display:inline-block;background:#fff4df;color:#815400;border:1px solid #f0d69a;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;margin-top:7px}.news-row button{flex-shrink:0;margin:0}.notice{background:#fff8e6;border:1px solid #f1d99a;padding:13px;border-radius:9px;font-size:13px;line-height:1.8}
 footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-align:center;font-size:13px}.hidden{display:none!important}
-#pictureStudio,#videoStudio{scroll-margin-top:15px}#pictureCanvas,#videoCanvas{display:block;max-width:100%;height:auto;border:1px solid #ccd6e3}
-#pictureStudio button,#videoStudio button{margin-right:5px;margin-bottom:5px}
+#pictureStudio,#videoStudio,#virtualStudio{scroll-margin-top:15px}#pictureCanvas,#videoCanvas,#virtualCanvas{display:block;max-width:100%;height:auto;border:1px solid #ccd6e3}
+#pictureStudio button,#videoStudio button,#virtualStudio button{margin-right:5px;margin-bottom:5px}
 @media(max-width:650px){.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.brand{font-size:25px}.channels{grid-template-columns:1fr}}
 </style>
 </head>
@@ -41,7 +41,7 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <header>
 <div><div class="brand">NEED <span>NEWS</span></div><div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div></div>
 <nav>
-<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#pictureStudio">ছবি ডিজাইন</a><a href="#videoStudio">ভিডিও স্টুডিও</a>
+<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#pictureStudio">ছবি ডিজাইন</a><a href="#videoStudio">সাধারণ ভিডিও</a><a href="#virtualStudio">ভার্চুয়াল উপস্থাপক</a>
 </nav>
 </header>
 <div class="breaking"><b>ব্রেকিং</b> বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ সংবাদ</div>
@@ -96,7 +96,7 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 </section>
 
 <section class="panel" id="videoStudio">
-<h2>🎬 NEED NEWS — Video Studio</h2><p>ছবি অথবা ভিডিওর দৃশ্য ব্যবহার করে সংবাদ ভিডিও তৈরি করুন।</p>
+<h2>🎬 NEED NEWS — সাধারণ নিউজ ভিডিও স্টুডিও</h2><p>ছবি অথবা ভিডিওর দৃশ্য, শিরোনাম, লেখা এবং নিজের রেকর্ড করা কণ্ঠ দিয়ে সংবাদ ভিডিও তৈরি করুন।</p>
 <label>গ্যালারি থেকে ব্যাকগ্রাউন্ড ছবি</label><input type="file" id="videoImageFile" accept="image/*">
 <label>অথবা গ্যালারি থেকে ভিডিও</label><input type="file" id="videoBackgroundFile" accept="video/*">
 <video id="backgroundVideo" muted playsinline style="display:none"></video>
@@ -106,8 +106,29 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <label>ভিডিওতে দেখানোর লেখা</label><textarea id="videoText" placeholder="সংবাদের বিবরণ"></textarea>
 <label>ভিডিওর সময়</label><select id="videoDuration"><option value="10">১০ সেকেন্ড</option><option value="15">১৫ সেকেন্ড</option><option value="20">২০ সেকেন্ড</option></select>
 <label>লেখা প্রকাশের ধরন</label><select id="videoAnimation"><option value="letter">একটি একটি অক্ষর</option><option value="float">ভেসে উঠবে</option><option value="fade">ধীরে প্রকাশ</option></select>
+<label>নিজের কণ্ঠ রেকর্ড (ঐচ্ছিক)</label>
+<div class="notice">রেকর্ডিং শুধু এই ব্রাউজারে ব্যবহার হবে। মাইক্রোফোন অনুমতি চাইলে Allow দিন।</div>
+<button class="secondary" onclick="startVoiceRecording('general')">🎙️ কণ্ঠ রেকর্ড শুরু</button><button class="secondary" onclick="stopVoiceRecording('general')">রেকর্ড বন্ধ</button>
+<audio id="generalVoicePlayback" controls style="width:100%;display:none;margin:8px 0"></audio><div class="status" id="generalVoiceStatus"></div>
 <canvas id="videoCanvas" width="1280" height="720" style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
-<button onclick="startVideoPreview()">ভিডিও প্রিভিউ</button><button class="red" onclick="recordNewsVideo()">ভিডিও তৈরি করুন</button><div class="status" id="videoStudioStatus"></div>
+<button onclick="startVideoPreview()">ভিডিও প্রিভিউ</button><button class="red" onclick="recordNewsVideo()">ভিডিও + কণ্ঠ তৈরি করুন</button><div class="status" id="videoStudioStatus"></div>
+</section>
+
+<section class="panel" id="virtualStudio">
+<h2>🧑‍💻 NEED NEWS — ভার্চুয়াল সংবাদ উপস্থাপক</h2>
+<p>এটি একটি ফ্রি গ্রাফিক উপস্থাপক। বাস্তব AI মানুষের মুখ বা নিখুঁত ঠোঁট-সিঙ্ক নয়।</p>
+<label>উপস্থাপকের ধরন</label><select id="anchorStyle" onchange="drawVirtualFrame()"><option value="male">উপস্থাপক ১</option><option value="female">উপস্থাপক ২</option><option value="neutral">নিরপেক্ষ গ্রাফিক</option></select>
+<label>সংবাদ শিরোনাম</label><textarea id="virtualTitle" oninput="drawVirtualFrame()" placeholder="এখানে শিরোনাম লিখুন"></textarea>
+<label>উপস্থাপকের স্ক্রিপ্ট</label><textarea id="virtualScript" oninput="drawVirtualFrame()" placeholder="যে সংবাদটি উপস্থাপক বলবে, তা লিখুন"></textarea>
+<label>বাংলা ভয়েস</label><select id="virtualVoice"><option value="bn-BD">বাংলা (বাংলাদেশ), পাওয়া গেলে</option><option value="bn-IN">বাংলা (ভারত), পাওয়া গেলে</option></select>
+<button class="secondary" onclick="previewVirtualVoice()">🔊 ভয়েস প্রিভিউ</button><span class="status" id="virtualVoiceStatus"></span>
+<label>নিজের কণ্ঠ রেকর্ড (ঐচ্ছিক)</label>
+<button class="secondary" onclick="startVoiceRecording('virtual')">🎙️ কণ্ঠ রেকর্ড শুরু</button><button class="secondary" onclick="stopVoiceRecording('virtual')">রেকর্ড বন্ধ</button>
+<audio id="virtualVoicePlayback" controls style="width:100%;display:none;margin:8px 0"></audio><div class="status" id="virtualVoiceRecordStatus"></div>
+<canvas id="virtualCanvas" width="1280" height="720" style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
+<button onclick="previewVirtualPresenter()">উপস্থাপক প্রিভিউ</button><button class="red" onclick="recordVirtualVideo()">উপস্থাপক ভিডিও + কণ্ঠ তৈরি</button>
+<div class="status" id="virtualStudioStatus"></div>
+<div class="notice">ফ্রি ভয়েস প্রিভিউ আপনার ফোন/ব্রাউজারে বাংলা কণ্ঠ ইনস্টল থাকলে কাজ করবে। ভয়েস প্রিভিউ একা ভিডিও ফাইলে যুক্ত হয় না; নিজের রেকর্ড করা কণ্ঠ যুক্ত করা যাবে।</div>
 </section>
 
 <h2>নিউজ এডিটর</h2><p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
@@ -171,45 +192,15 @@ function formatPublishTime(value){
  const d=new Date(value);if(!Number.isFinite(d.getTime()))return String(value);
  return new Intl.DateTimeFormat("bn-BD",{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Dhaka"}).format(d)+" (বাংলাদেশ সময়)";
 }
-function isFacebookPublished(n){
- return Boolean(n.fb_post_id || n.fb_published_at || n.facebook_published_at);
-}
-
 function renderNews(){
  const q=(document.getElementById("newsSearch").value||"").toLowerCase();
-
- const items=[...allNews]
-  .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
-  .filter(n=>
-   String(n.title||"").toLowerCase().includes(q)||
-   String(n.summary||"").toLowerCase().includes(q)
-  );
-
+ const items=[...allNews].sort((a,b)=>Number(b.id||0)-Number(a.id||0)).filter(n=>String(n.title||"").toLowerCase().includes(q)||String(n.summary||"").toLowerCase().includes(q));
  const box=document.getElementById("newsCards");
-
- if(!items.length){
-  box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";
-  return;
- }
-
+ if(!items.length){box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";return;}
  box.innerHTML=items.map(n=>{
-  const published=isFacebookPublished(n);
   const postedAt=n.fb_published_at||n.facebook_published_at||"";
-
-  const fbLabel=published
-   ? `<div class="fb-published">✓ Facebook-এ প্রকাশিত${postedAt?" · "+esc(formatPublishTime(postedAt)):" · প্রকাশের সময় পাওয়া যায়নি"}</div>`
-   : `<div class="fb-not-published">● এখনো Facebook-এ প্রকাশ হয়নি</div>`;
-
-  return `
-   <article class="news-row" id="news-card-${Number(n.id)}">
-    <div class="news-row-main">
-     <div class="meta">#${Number(n.id)} · ${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div>
-     <h3>${esc(n.title||"শিরোনাম নেই")}</h3>
-     ${fbLabel}
-    </div>
-    <button onclick="editNews(${Number(n.id)})">সম্পাদনা</button>
-   </article>
-  `;
+  const fbLabel=postedAt ? ` <div class="fb-published">✓ Facebook-এ প্রকাশিত · ${esc(formatPublishTime(postedAt))}</div>` : ` <div class="fb-not-published">● এখনো Facebook-এ প্রকাশ হয়নি</div>`;
+  return `<article class="news-row" id="news-card-${Number(n.id)}"><div class="news-row-main"><div class="meta">#${Number(n.id)} · ${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div><h3>${esc(n.title||"শিরোনাম নেই")}</h3>${fbLabel}</div><button onclick="editNews(${Number(n.id)})">সম্পাদনা</button></article>`;
  }).join("");
 }
 async function loadVideos(){
@@ -229,11 +220,7 @@ function editNews(id){
  const fields={editId:n.id,editTitle:n.title,editSummary:n.summary,editContent:n.content,editSource:n.source_name,editUrl:n.source_url,editCategory:n.category,editImage:n.image_url,editVideo:n.video_url};
  Object.entries(fields).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v??"";});
  const fbTime=n.fb_published_at||n.facebook_published_at||"";
-
-document.getElementById("editorStatus").textContent=
- isFacebookPublished(n)
- ? "এই সংবাদ Facebook-এ প্রকাশিত হয়েছে। "+(fbTime?formatPublishTime(fbTime):"প্রকাশের সময় পাওয়া যায়নি।")+" আবার প্রকাশ করবেন না।"
- : "এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
+ document.getElementById("editorStatus").textContent=fbTime?"এই সংবাদ Facebook-এ প্রকাশিত হয়েছিল: "+formatPublishTime(fbTime)+"। আবার প্রকাশ করবেন না।":"এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 function editorData(){return {id:Number(document.getElementById("editId").value),title:document.getElementById("editTitle").value.trim(),summary:document.getElementById("editSummary").value.trim(),content:document.getElementById("editContent").value.trim(),source_name:document.getElementById("editSource").value.trim(),source_url:document.getElementById("editUrl").value.trim(),category:document.getElementById("editCategory").value,image_url:document.getElementById("editImage").value.trim(),video_url:document.getElementById("editVideo").value.trim()};}
@@ -374,12 +361,6 @@ function showLatestNews(){
 }
 async function publishToFacebook(){
  const token=document.getElementById("adminToken").value.trim(),d=editorData();if(!token){setEditorStatus("Admin Token লিখুন।");return;}if(!Number.isInteger(d.id)||d.id<1||!d.title){setEditorStatus("সঠিক সংবাদ ID ও শিরোনাম দিন।");return;}
- const existingNews=allNews.find(n=>Number(n.id)===d.id);
-
-if(existingNews && isFacebookPublished(existingNews)){
- setEditorStatus("এই সংবাদটি ইতিমধ্যে Facebook-এ প্রকাশিত হয়েছে। আবার প্রকাশ করা যাবে না।");
- return;
-}
  if(!confirm("সম্পাদিত সংবাদটি আগে ডেটাবেসে সংরক্ষণ করে Facebook Page-এ প্রকাশ করবেন?"))return;
  const headers={"Content-Type":"application/json","Authorization":"Bearer "+token};
  setEditorStatus("প্রথমে সম্পাদিত সংবাদ ডেটাবেসে সংরক্ষণ হচ্ছে...");
@@ -391,12 +372,55 @@ if(existingNews && isFacebookPublished(existingNews)){
   if(!approve.ok)throw new Error(approved.error||"সংবাদ অনুমোদন হয়নি");
   setEditorStatus("Facebook-এ পাঠানো হচ্ছে...");
   const response=await fetch(API+"/facebook/publish",{method:"POST",headers,body:JSON.stringify({id:d.id})}),result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error([result.error,result.details].filter(Boolean).join(" — ")||"Facebook প্রকাশ ব্যর্থ");
+  if(!response.ok)throw new Error(result.error||"Facebook প্রকাশ ব্যর্থ");
   setEditorStatus("সফল! Facebook-এ প্রকাশ হয়েছে। Post ID: "+(result.postId||"প্রকাশ সম্পন্ন"));
   await loadNews();
  }catch(error){setEditorStatus("প্রকাশের সমস্যা: "+error.message);}
 }
-drawPicture();drawVideoFrame();loadNews();loadVideos();loadSources();
+
+// Free voice recording shared by both studios; audio stays local in this browser.
+let voiceRecorder=null,voiceChunks=[],voiceTarget=null,generalVoiceBlob=null,virtualVoiceBlob=null;
+const audioCaptureMap=new WeakMap();
+function getCapturedAudioTrack(player){let item=audioCaptureMap.get(player);if(!item){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('এই ব্রাউজারে অডিও যুক্ত করার সুবিধা নেই');const context=new AC(),source=context.createMediaElementSource(player),destination=context.createMediaStreamDestination();source.connect(destination);source.connect(context.destination);item={context,track:destination.stream.getAudioTracks()[0]};audioCaptureMap.set(player,item);}return item;}
+async function startVoiceRecording(target){
+ const status=document.getElementById(target==='general'?'generalVoiceStatus':'virtualVoiceRecordStatus');
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়। HTTPS-এ খুলে চেষ্টা করুন।';return;}
+ if(voiceRecorder&&voiceRecorder.state!=='inactive'){status.textContent='আগের রেকর্ডিং আগে বন্ধ করুন।';return;}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];voiceTarget=target;
+  voiceRecorder=new MediaRecorder(stream);voiceRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data);};
+  voiceRecorder.onstop=()=>{const blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||'audio/webm'});const url=URL.createObjectURL(blob);const player=document.getElementById(target==='general'?'generalVoicePlayback':'virtualVoicePlayback');player.src=url;player.style.display='block';if(target==='general')generalVoiceBlob=blob;else virtualVoiceBlob=blob;stream.getTracks().forEach(t=>t.stop());status.textContent='কণ্ঠ রেকর্ড হয়েছে। প্লে করে শুনুন।';};
+  voiceRecorder.start();status.textContent='রেকর্ডিং চলছে… কথা বলা শেষ হলে “রেকর্ড বন্ধ” চাপুন।';
+ }catch(e){status.textContent='মাইক্রোফোন চালু হয়নি। ব্রাউজারের Microphone permission পরীক্ষা করুন।';}
+}
+function stopVoiceRecording(target){const status=document.getElementById(target==='general'?'generalVoiceStatus':'virtualVoiceRecordStatus');if(voiceRecorder&&voiceRecorder.state!=='inactive'&&voiceTarget===target){voiceRecorder.stop();status.textContent='রেকর্ডিং সংরক্ষণ হচ্ছে…';}else status.textContent='এখন কোনো রেকর্ডিং চলছে না।';}
+async function makeCanvasVideo(canvasId,duration,statusId,fileName,blob,drawFn){
+ const canvas=document.getElementById(canvasId),status=document.getElementById(statusId);
+ if(!canvas.captureStream||!window.MediaRecorder){status.textContent='এই ব্রাউজারে ভিডিও তৈরি সমর্থিত নয়।';return;}
+ let stream=canvas.captureStream(30),audioContext=null;
+ try{
+  if(blob){const player=document.getElementById(canvasId==='videoCanvas'?'generalVoicePlayback':'virtualVoicePlayback');const captured=getCapturedAudioTrack(player);audioContext=captured.context;stream.addTrack(captured.track.clone());player.currentTime=0;await audioContext.resume();await player.play();}
+  let recorder;try{recorder=new MediaRecorder(stream,{mimeType:'video/webm'});}catch(e){recorder=new MediaRecorder(stream);}
+  const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onerror=()=>{status.textContent='ভিডিও রেকর্ডে সমস্যা হয়েছে।';};
+  recorder.onstop=()=>{const out=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(out),a=document.createElement('a');a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());status.textContent='ভিডিও তৈরি হয়েছে। ডাউনলোড ফাইলটি পরীক্ষা করুন।';};
+  drawFn(0);recorder.start();const started=Date.now();const timer=setInterval(()=>{const progress=Math.min(1,(Date.now()-started)/(duration*1000));drawFn(progress);if(progress>=1){clearInterval(timer);if(recorder.state!=='inactive')recorder.stop();}},100);
+  status.textContent=blob?'ভিডিও ও রেকর্ড করা কণ্ঠ তৈরি হচ্ছে…':'ভিডিও তৈরি হচ্ছে… (কণ্ঠ রেকর্ড না থাকায় এটি নীরব ভিডিও হবে)।';
+ }catch(e){stream.getTracks().forEach(t=>t.stop());status.textContent='ভিডিও/অডিও যুক্ত করা যায়নি: '+e.message;}
+}
+function recordNewsVideo(){makeCanvasVideo('videoCanvas',Number(document.getElementById('videoDuration').value),'videoStudioStatus','NEED-NEWS-GENERAL-VIDEO.webm',generalVoiceBlob,drawVideoFrame);}
+function drawVirtualFrame(progress=1){
+ const c=document.getElementById('virtualCanvas');if(!c)return;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#061b3d');g.addColorStop(1,'#1769aa');x.fillStyle=g;x.fillRect(0,0,1280,720);
+ x.fillStyle='#e63946';x.fillRect(0,0,1280,105);x.fillStyle='#fff';x.font='bold 48px sans-serif';x.fillText('NEED NEWS  |  NEWS DESK',55,68);
+ x.fillStyle='#132d4f';x.fillRect(40,140,460,510);x.fillStyle='#d8e8f7';x.beginPath();x.arc(270,300,112,0,Math.PI*2);x.fill();x.fillStyle=document.getElementById('anchorStyle').value==='female'?'#7d4e9b':'#244b78';x.beginPath();x.arc(270,285,112,Math.PI,Math.PI*2);x.fill();x.fillStyle='#263b53';x.beginPath();x.arc(230,310,9,0,Math.PI*2);x.arc(310,310,9,0,Math.PI*2);x.fill();x.strokeStyle='#263b53';x.lineWidth=5;x.beginPath();x.arc(270,345,35,0,Math.PI);x.stroke();x.fillStyle='#1769aa';x.fillRect(145,425,250,220);
+ x.fillStyle='#fff';x.font='bold 44px sans-serif';drawWrapped(x,document.getElementById('virtualTitle').value||'আজকের গুরুত্বপূর্ণ সংবাদ',840,260,650,60,3);x.fillStyle='#ffdf8a';x.font='30px sans-serif';drawWrapped(x,document.getElementById('virtualScript').value||'সংবাদের বিস্তারিত এখানে দেখানো হবে।',840,450,650,45,4);
+ x.fillStyle='#fff';x.font='bold 26px sans-serif';x.fillText('সবার প্রয়োজনে, সঠিক সংবাদ।',55,690);
+}
+function previewVirtualVoice(){const text=document.getElementById('virtualScript').value.trim(),status=document.getElementById('virtualVoiceStatus');if(!text){status.textContent='আগে উপস্থাপকের স্ক্রিপ্ট লিখুন।';return;}if(!('speechSynthesis'in window)){status.textContent='এই ব্রাউজারে ভয়েস প্রিভিউ নেই।';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=document.getElementById('virtualVoice').value;const voices=speechSynthesis.getVoices();const match=voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.toLowerCase()));if(match)u.voice=match;u.onend=()=>status.textContent='ভয়েস প্রিভিউ শেষ।';u.onerror=()=>status.textContent='এই ডিভাইসে নির্বাচিত বাংলা ভয়েস পাওয়া যায়নি।';status.textContent=match?'বাংলা ভয়েস চলছে…':'ডিভাইসের বাংলা ভয়েস পাওয়া যায় কি না পরীক্ষা হচ্ছে…';speechSynthesis.speak(u);}
+function previewVirtualPresenter(){drawVirtualFrame(1);document.getElementById('virtualStudioStatus').textContent='উপস্থাপক প্রিভিউ প্রস্তুত।';}
+function recordVirtualVideo(){makeCanvasVideo('virtualCanvas',20,'virtualStudioStatus','NEED-NEWS-VIRTUAL-PRESENTER.webm',virtualVoiceBlob,drawVirtualFrame);}
+
+drawPicture();drawVideoFrame();drawVirtualFrame();loadNews();loadVideos();loadSources();
 </script>
 </body>
 </html>
