@@ -41,7 +41,7 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <header>
 <div><div class="brand">NEED <span>NEWS</span></div><div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div></div>
 <nav>
-<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#pictureStudio">ছবি ডিজাইন</a><a href="#videoStudio">সাধারণ ভিডিও</a><a href="#virtualStudio">ভার্চুয়াল উপস্থাপক</a>
+<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#pictureStudio">ছবি ডিজাইন</a><a href="#videoStudio">নিউজ ভিডিও</a><a href="#virtualStudio">গ্রাফিক উপস্থাপক</a>
 </nav>
 </header>
 <div class="breaking"><b>ব্রেকিং</b> বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ সংবাদ</div>
@@ -85,14 +85,15 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <h2>এই সংবাদটি কোন বিভাগে সম্পাদনা করবেন?</h2><p>একটি কাজ বেছে নিন—সেই স্টুডিওতে সংবাদটি স্বয়ংক্রিয়ভাবে পাঠানো হবে।</p>
 <div class="actions">
 <button onclick="goEditDestination('editor')">📝 নিউজ এডিটর</button>
-<button class="secondary" onclick="goEditDestination('translation')">🌐 বাংলা অনুবাদ</button>
+<button class="secondary" onclick="goEditDestination('translation')">🌐 বাংলা সম্পাদনা ও স্বয়ংক্রিয় অনুবাদ</button>
 <button class="secondary" onclick="goEditDestination('picture')">🖼️ ছবি ডিজাইন</button>
 <button class="secondary" onclick="goEditDestination('general')">🎬 সাধারণ ভিডিও</button>
 <button class="secondary" onclick="goEditDestination('virtual')">🧑‍💻 ভার্চুয়াল উপস্থাপক</button>
 </div><div class="status">প্রয়োজনে পরে অন্য স্টুডিওতেও যেতে পারবেন।</div>
 </div>
+<section class="panel" id="studioDirectory"><h2>NEED NEWS — কাজের স্টুডিও</h2><p>শুধু তিনটি প্রয়োজনীয় কাজ: সংবাদ ছবি, সাধারণ ভিডিও, এবং গ্রাফিক উপস্থাপক ভিডিও।</p><div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><a href="#pictureStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🖼️ ছবি ডিজাইন</a><a href="#videoStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🎬 সাধারণ নিউজ ভিডিও</a><a href="#virtualStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🎙️ গ্রাফিক উপস্থাপক</a></div></section>
 <section class="panel" id="pictureStudio">
-<h2>📰 NEED NEWS — Facebook Thumbnail Studio</h2><p>Facebook-এর জন্য একই স্থায়ী ডিজাইনে সংবাদ পোস্ট তৈরি করুন।</p>
+<h2>🖼️ NEED NEWS — ছবি ডিজাইন স্টুডিও</h2><p>Facebook-এর জন্য একই স্থায়ী ডিজাইনে সংবাদ পোস্ট তৈরি করুন।</p>
 <label>লোগো নির্বাচন (ঐচ্ছিক)</label><input type="file" id="pictureLogoFile" accept="image/*">
 <label>সংবাদের ছবি গ্যালারি থেকে নিন</label><input type="file" id="pictureFile" accept="image/*">
 <label>সংবাদের শিরোনাম</label><textarea id="pictureTitle" oninput="drawPicture()" placeholder="এখানে সংবাদ শিরোনাম লিখুন"></textarea>
@@ -121,12 +122,13 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <button class="secondary" onclick="startVoiceRecording('general')">🎙️ কণ্ঠ রেকর্ড শুরু</button><button class="secondary" onclick="stopVoiceRecording('general')">রেকর্ড বন্ধ</button>
 <audio id="generalVoicePlayback" controls style="width:100%;display:none;margin:8px 0"></audio><div class="status" id="generalVoiceStatus"></div>
 <canvas id="videoCanvas" width="1280" height="720" style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
-<button onclick="startVideoPreview()">ভিডিও প্রিভিউ</button><button class="red" onclick="recordNewsVideo()">ভিডিও + কণ্ঠ তৈরি করুন</button><div class="status" id="videoStudioStatus"></div>
+<button onclick="startVideoPreview()">ভিডিও প্রিভিউ</button><button class="red" onclick="recordNewsVideo()">ভিডিও তৈরি ও ডাউনলোড</button><div class="status" id="videoStudioStatus"></div><div class="notice">রেকর্ড করা কণ্ঠ না থাকলে ভিডিও নীরব হবে। তৈরি ফাইল WebM ফরম্যাটে ডাউনলোড হবে; সরাসরি MP4 নয়।</div>
 </section>
 
 <section class="panel" id="virtualStudio">
-<h2>🧑‍💻 NEED NEWS — ভার্চুয়াল সংবাদ উপস্থাপক</h2>
-<p>এটি একটি ফ্রি গ্রাফিক উপস্থাপক। বাস্তব AI মানুষের মুখ বা নিখুঁত ঠোঁট-সিঙ্ক নয়।</p>
+<h2>🎙️ NEED NEWS — গ্রাফিক সংবাদ উপস্থাপক স্টুডিও</h2>
+<p>এটি গ্রাফিক সংবাদ উপস্থাপক। নিজের রেকর্ড করা বাংলা কণ্ঠ ভিডিওতে যুক্ত হবে। এটি বাস্তব মানুষের AI মুখ বা স্বয়ংক্রিয় ঠোঁট-সিঙ্ক নয়।</p>
+<label>গ্যালারি থেকে নিউজরুম/ব্যাকগ্রাউন্ড ছবি</label><input type="file" id="virtualBackgroundFile" accept="image/*"><label>ভিডিওর দৈর্ঘ্য</label><select id="virtualDuration"><option value="15">১৫ সেকেন্ড</option><option value="20" selected>২০ সেকেন্ড</option><option value="30">৩০ সেকেন্ড</option></select>
 <label>উপস্থাপকের ধরন</label><select id="anchorStyle" onchange="drawVirtualFrame()"><option value="male">উপস্থাপক ১</option><option value="female">উপস্থাপক ২</option><option value="neutral">নিরপেক্ষ গ্রাফিক</option></select>
 <label>সংবাদ শিরোনাম</label><textarea id="virtualTitle" oninput="drawVirtualFrame()" placeholder="এখানে শিরোনাম লিখুন"></textarea>
 <label>উপস্থাপকের স্ক্রিপ্ট</label><textarea id="virtualScript" oninput="drawVirtualFrame()" placeholder="যে সংবাদটি উপস্থাপক বলবে, তা লিখুন"></textarea>
@@ -136,9 +138,9 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <button class="secondary" onclick="startVoiceRecording('virtual')">🎙️ কণ্ঠ রেকর্ড শুরু</button><button class="secondary" onclick="stopVoiceRecording('virtual')">রেকর্ড বন্ধ</button>
 <audio id="virtualVoicePlayback" controls style="width:100%;display:none;margin:8px 0"></audio><div class="status" id="virtualVoiceRecordStatus"></div>
 <canvas id="virtualCanvas" width="1280" height="720" style="width:100%;background:#102b57;border-radius:10px;margin-top:12px"></canvas>
-<button onclick="previewVirtualPresenter()">উপস্থাপক প্রিভিউ</button><button class="red" onclick="recordVirtualVideo()">উপস্থাপক ভিডিও + কণ্ঠ তৈরি</button>
+<button onclick="previewVirtualPresenter()">উপস্থাপক প্রিভিউ</button><button class="red" onclick="recordVirtualVideo()">উপস্থাপক ভিডিও তৈরি ও ডাউনলোড</button>
 <div class="status" id="virtualStudioStatus"></div>
-<div class="notice">ফ্রি ভয়েস প্রিভিউ আপনার ফোন/ব্রাউজারে বাংলা কণ্ঠ ইনস্টল থাকলে কাজ করবে। ভয়েস প্রিভিউ একা ভিডিও ফাইলে যুক্ত হয় না; নিজের রেকর্ড করা কণ্ঠ যুক্ত করা যাবে।</div>
+<div class="notice">রেকর্ড করা কণ্ঠ না থাকলে ভিডিও নীরব হবে। ভয়েস প্রিভিউ শুধু শোনার জন্য, ভিডিওতে যুক্ত হয় না। তৈরি ফাইল WebM ফরম্যাটে ডাউনলোড হবে; সরাসরি MP4 নয়।</div>
 </section>
 
 <h2>নিউজ এডিটর</h2><p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
@@ -147,12 +149,12 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <label>বাংলা শিরোনাম / প্রকাশের শিরোনাম</label><input id="editTitle" placeholder="বাংলা শিরোনাম লিখুন">
 <section class="panel" id="translationManager" style="border:2px solid #0b8b72;background:#f0fbf8">
 <h3>🌐 English → বাংলা অনুবাদ ব্যবস্থাপনা</h3>
-<p>ইংরেজি সংবাদ এখানে মূল হিসেবে থাকবে। অনুবাদ তৈরি করে নিচের বাংলা ঘরগুলোতে বসান, তারপর মূল এডিটরে প্রয়োগ করুন।</p>
+<p>সংবাদ নির্বাচন করে স্বয়ংক্রিয় অনুবাদ চালান। অনুবাদ তৈরি হলে বাংলা ঘরগুলো পূরণ হবে; যাচাই করে নিউজ এডিটরে পাঠিয়ে নিজে প্রকাশ করুন।</p>
 <label>মূল ইংরেজি শিরোনাম</label><textarea id="sourceEnglishTitle" rows="2" readonly placeholder="সংবাদ নির্বাচন করলে মূল শিরোনাম আসবে"></textarea>
 <label>মূল ইংরেজি সংক্ষিপ্ত বিবরণ</label><textarea id="sourceEnglishSummary" rows="3" readonly placeholder="মূল ইংরেজি সারাংশ"></textarea>
 <label>মূল ইংরেজি বিস্তারিত সংবাদ</label><textarea id="sourceEnglishContent" rows="6" readonly placeholder="মূল ইংরেজি সংবাদ"></textarea>
-<button type="button" class="secondary" onclick="copyTranslationPrompt()">📋 বাংলা অনুবাদের নির্দেশনা ও ইংরেজি সংবাদ কপি</button>
-<div class="notice">কপি করা লেখা ChatGPT-তে Paste করে অনুবাদ নিন। তথ্য, নাম, তারিখ ও সংখ্যা যাচাই করুন। ফ্রি সংস্করণে অনুবাদ স্বয়ংক্রিয় API দিয়ে হচ্ছে না।</div>
+<div class="actions"><button type="button" id="autoTranslateButton" onclick="autoTranslateNews()">🌐 স্বয়ংক্রিয়ভাবে বাংলায় অনুবাদ করুন</button><button type="button" class="secondary" onclick="copyTranslationPrompt()">অনুবাদ নির্দেশনা কপি</button></div>
+<div class="notice">স্বয়ংক্রিয় অনুবাদের জন্য MyMemory-এর বিনামূল্যের অনুবাদ সেবা ব্যবহার হবে। বিনামূল্যে দৈনিক ব্যবহারের সীমা আছে; অনুবাদ প্রকাশের আগে নাম, সংখ্যা, তারিখ ও তথ্য যাচাই করুন।</div>
 <label>বাংলা অনুবাদ — শিরোনাম</label><textarea id="translatedTitle" rows="2" placeholder="অনুবাদ করা বাংলা শিরোনাম এখানে বসান"></textarea>
 <label>বাংলা অনুবাদ — সংক্ষিপ্ত বিবরণ</label><textarea id="translatedSummary" rows="3" placeholder="বাংলা সংক্ষিপ্ত বিবরণ"></textarea>
 <label>বাংলা অনুবাদ — বিস্তারিত সংবাদ</label><textarea id="translatedContent" rows="6" placeholder="বাংলা বিস্তারিত সংবাদ"></textarea>
@@ -179,7 +181,7 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 "use strict";
 const API="https://need-news-api.mdhossainhossain74608.workers.dev";
 let allNews=[],allVideos=[],lastEditedNewsId=null,lastCollectedCount=0;
-let pictureBackground=null,pictureLogo=null,videoBackground=null,videoTimer=null,previewTimer=null;
+let pictureBackground=null,pictureLogo=null,videoBackground=null,virtualBackground=null,videoTimer=null,previewTimer=null;
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function validUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:"#";}catch(e){return "#";}}
@@ -262,6 +264,56 @@ function goEditDestination(where){
  if(where==="general"){document.getElementById("videoTitle").value=title;document.getElementById("videoText").value=summary||content;drawVideoFrame();}
  if(where==="virtual"){document.getElementById("virtualTitle").value=title;document.getElementById("virtualScript").value=content||summary;drawVirtualFrame();}
  if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}
+ if(where==="translation"){autoTranslateNews();}
+}
+// Break text into small pieces because the free translation endpoint limits each request.
+function splitForTranslation(text,maxBytes=430){
+ const words=String(text||"").match(/\S+\s*/g)||[];const chunks=[];let part="";
+ for(const word of words){
+  if(new TextEncoder().encode(part+word).length>maxBytes&&part){chunks.push(part.trim());part="";}
+  if(new TextEncoder().encode(word).length>maxBytes){
+   let piece="";for(const ch of word){if(new TextEncoder().encode(piece+ch).length>maxBytes&&piece){chunks.push(piece);piece="";}piece+=ch;}part+=piece;
+  }else part+=word;
+ }
+ if(part.trim())chunks.push(part.trim());return chunks;
+}
+async function translateEnglishText(text){
+ const chunks=splitForTranslation(text);const translated=[];
+ for(let i=0;i<chunks.length;i++){
+  const params=new URLSearchParams({q:chunks[i],langpair:"en|bn"});
+  const response=await fetch("https://api.mymemory.translated.net/get?"+params.toString(),{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("অনুবাদ সার্ভার HTTP "+response.status);
+  const data=await response.json();
+  const result=data&&data.responseData&&data.responseData.translatedText;
+  if(!result||Number(data.responseStatus)>=400)throw new Error((data&&data.responseDetails)||"অনুবাদ পাওয়া যায়নি");
+  translated.push(result);
+  if(i<chunks.length-1)await new Promise(resolve=>setTimeout(resolve,180));
+ }
+ return translated.join(" ").replace(/\s+([,.;:!?।])/g,"$1").trim();
+}
+async function autoTranslateNews(){
+ const title=document.getElementById("sourceEnglishTitle").value.trim();
+ const summary=document.getElementById("sourceEnglishSummary").value.trim();
+ const content=document.getElementById("sourceEnglishContent").value.trim();
+ const status=document.getElementById("translationStatus");const button=document.getElementById("autoTranslateButton");
+ if(!title&&!summary&&!content){status.textContent="আগে সংবাদ তালিকা থেকে একটি ইংরেজি সংবাদ নির্বাচন করুন।";return;}
+ if(!/[A-Za-z]/.test(title+" "+summary+" "+content)){status.textContent="এই সংবাদে ইংরেজি লেখা পাওয়া যায়নি।";return;}
+ button.disabled=true;button.textContent="অনুবাদ হচ্ছে…";status.textContent="ইংরেজি সংবাদ বাংলায় অনুবাদ হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন…";
+ try{
+  const [t,s,c]=await Promise.all([
+   title?translateEnglishText(title):Promise.resolve(""),
+   summary?translateEnglishText(summary):Promise.resolve(""),
+   content?translateEnglishText(content):Promise.resolve("")
+  ]);
+  document.getElementById("translatedTitle").value=t;
+  document.getElementById("translatedSummary").value=s;
+  document.getElementById("translatedContent").value=c;
+  if(t)document.getElementById("editTitle").value=t;
+  if(s)document.getElementById("editSummary").value=s;
+  if(c)document.getElementById("editContent").value=c;
+  status.textContent="বাংলা অনুবাদ সম্পন্ন হয়েছে এবং নিউজ এডিটরে বসানো হয়েছে। তথ্য যাচাই করে সংরক্ষণ/প্রকাশ করুন।";
+ }catch(error){status.textContent="অনুবাদ সম্পন্ন হয়নি: "+error.message+"। বিনামূল্যের দৈনিক সীমা শেষ বা সেবা সাময়িকভাবে ব্যস্ত থাকতে পারে। পরে আবার চেষ্টা করুন।";}
+ finally{button.disabled=false;button.textContent="🌐 আবার স্বয়ংক্রিয়ভাবে বাংলায় অনুবাদ করুন";}
 }
 async function copyTranslationPrompt(){
  const title=document.getElementById("sourceEnglishTitle").value.trim(),summary=document.getElementById("sourceEnglishSummary").value.trim(),content=document.getElementById("sourceEnglishContent").value.trim();
@@ -394,20 +446,14 @@ function drawVideoFrame(progress=1){
  ctx.fillStyle="#fff";ctx.font="bold 66px sans-serif";drawWrapped(ctx,shown,640,330,1120,90,2);ctx.font="38px sans-serif";ctx.fillStyle="#ffe08a";ctx.globalAlpha=animation==="fade"?progress:1;drawWrapped(ctx,description,640,490,1100,55,3);ctx.globalAlpha=1;ctx.textAlign="left";ctx.fillStyle="#fff";ctx.font="bold 28px sans-serif";ctx.fillText("সবার প্রয়োজনে, সঠিক সংবাদ।",65,670);
 }
 document.getElementById("videoDesign").addEventListener("change",()=>drawVideoFrame());
+document.getElementById("videoTitle").addEventListener("input",()=>drawVideoFrame());
+document.getElementById("videoText").addEventListener("input",()=>drawVideoFrame());document.getElementById("videoAnimation").addEventListener("change",()=>drawVideoFrame());
+document.getElementById("virtualBackgroundFile").addEventListener("change",e=>readImage(e.target.files[0],img=>{virtualBackground=img;drawVirtualFrame();document.getElementById("virtualStudioStatus").textContent="ব্যাকগ্রাউন্ড ছবি যোগ হয়েছে।";}));
+document.getElementById("virtualDuration").addEventListener("change",()=>drawVirtualFrame());
 function startVideoPreview(){
  if(previewTimer)clearInterval(previewTimer);const duration=Number(document.getElementById("videoDuration").value),start=Date.now();
  previewTimer=setInterval(()=>{const p=Math.min(1,(Date.now()-start)/(duration*1000));drawVideoFrame(p);if(p>=1){clearInterval(previewTimer);previewTimer=null;}},100);
  document.getElementById("videoStudioStatus").textContent="ভিডিও প্রিভিউ চলছে।";
-}
-async function recordNewsVideo(){
- const c=document.getElementById("videoCanvas");if(!c.captureStream||!window.MediaRecorder){document.getElementById("videoStudioStatus").textContent="এই ব্রাউজারে ভিডিও তৈরি সমর্থিত নয়।";return;}
- const duration=Number(document.getElementById("videoDuration").value),stream=c.captureStream(30);let recorder;
- try{recorder=new MediaRecorder(stream,{mimeType:"video/webm"});}catch(e){try{recorder=new MediaRecorder(stream);}catch(err){stream.getTracks().forEach(t=>t.stop());document.getElementById("videoStudioStatus").textContent="ভিডিও রেকর্ডার চালু করা যায়নি।";return;}}
- const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
- recorder.onerror=()=>{stream.getTracks().forEach(t=>t.stop());document.getElementById("videoStudioStatus").textContent="ভিডিও রেকর্ডে সমস্যা হয়েছে।";};
- recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="NEED-NEWS-VIDEO.webm";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());document.getElementById("videoStudioStatus").textContent="ভিডিও তৈরি হয়েছে।";};
- drawVideoFrame(0);recorder.start();const start=Date.now();const timer=setInterval(()=>{const p=Math.min(1,(Date.now()-start)/(duration*1000));drawVideoFrame(p);if(p>=1){clearInterval(timer);if(recorder.state!=="inactive")recorder.stop();}},100);
- document.getElementById("videoStudioStatus").textContent="ভিডিও তৈরি হচ্ছে। এই সময় পেজ বন্ধ করবেন না।";
 }
 async function manualNewsUpdate(){
  const btn=document.getElementById("newsUpdateBtn"),notice=document.getElementById("updateStatus");btn.disabled=true;btn.textContent="⏳ খবর সংগ্রহ হচ্ছে...";notice.style.display="block";notice.textContent="নতুন খবর আনা হচ্ছে, অপেক্ষা করুন...";
@@ -473,15 +519,29 @@ async function makeCanvasVideo(canvasId,duration,statusId,fileName,blob,drawFn){
 }
 function recordNewsVideo(){makeCanvasVideo('videoCanvas',Number(document.getElementById('videoDuration').value),'videoStudioStatus','NEED-NEWS-GENERAL-VIDEO.webm',generalVoiceBlob,drawVideoFrame);}
 function drawVirtualFrame(progress=1){
- const c=document.getElementById('virtualCanvas');if(!c)return;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#061b3d');g.addColorStop(1,'#1769aa');x.fillStyle=g;x.fillRect(0,0,1280,720);
- x.fillStyle='#e63946';x.fillRect(0,0,1280,105);x.fillStyle='#fff';x.font='bold 48px sans-serif';x.fillText('NEED NEWS  |  NEWS DESK',55,68);
- x.fillStyle='#132d4f';x.fillRect(40,140,460,510);x.fillStyle='#d8e8f7';x.beginPath();x.arc(270,300,112,0,Math.PI*2);x.fill();x.fillStyle=document.getElementById('anchorStyle').value==='female'?'#7d4e9b':'#244b78';x.beginPath();x.arc(270,285,112,Math.PI,Math.PI*2);x.fill();x.fillStyle='#263b53';x.beginPath();x.arc(230,310,9,0,Math.PI*2);x.arc(310,310,9,0,Math.PI*2);x.fill();x.strokeStyle='#263b53';x.lineWidth=5;x.beginPath();x.arc(270,345,35,0,Math.PI);x.stroke();x.fillStyle='#1769aa';x.fillRect(145,425,250,220);
- x.fillStyle='#fff';x.font='bold 44px sans-serif';drawWrapped(x,document.getElementById('virtualTitle').value||'আজকের গুরুত্বপূর্ণ সংবাদ',840,260,650,60,3);x.fillStyle='#ffdf8a';x.font='30px sans-serif';drawWrapped(x,document.getElementById('virtualScript').value||'সংবাদের বিস্তারিত এখানে দেখানো হবে।',840,450,650,45,4);
- x.fillStyle='#fff';x.font='bold 26px sans-serif';x.fillText('সবার প্রয়োজনে, সঠিক সংবাদ।',55,690);
+ const c=document.getElementById('virtualCanvas');if(!c)return;
+ const x=c.getContext('2d'),W=1280,H=720;
+ if(virtualBackground){coverImage(x,virtualBackground,0,0,W,H);x.fillStyle='rgba(3,17,42,.78)';x.fillRect(0,0,W,H);}
+ else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#061b3d');g.addColorStop(1,'#1769aa');x.fillStyle=g;x.fillRect(0,0,W,H);}
+ x.fillStyle='#e63946';x.fillRect(0,0,W,100);x.fillStyle='#fff';x.font='bold 46px sans-serif';x.fillText('NEED NEWS  |  NEWS DESK',55,65);
+ // Presenter panel
+ x.fillStyle='rgba(9,29,55,.86)';roundRect(x,38,125,465,530,24);x.fill();
+ const female=document.getElementById('anchorStyle').value==='female';
+ x.fillStyle='#d8e8f7';x.beginPath();x.arc(270,292,112,0,Math.PI*2);x.fill();
+ x.fillStyle=female?'#704a91':'#244b78';x.beginPath();x.arc(270,277,114,Math.PI,Math.PI*2);x.fill();
+ x.fillStyle='#263b53';x.beginPath();x.arc(230,305,9,0,Math.PI*2);x.arc(310,305,9,0,Math.PI*2);x.fill();
+ x.strokeStyle='#263b53';x.lineWidth=5;x.beginPath();
+ const talking=Math.floor(progress*24)%2===1;
+ if(talking){x.ellipse(270,355,19,13,0,0,Math.PI*2);}else{x.arc(270,345,35,0,Math.PI);}
+ x.stroke();x.fillStyle=female?'#704a91':'#1769aa';roundRect(x,140,420,260,210,22);x.fill();
+ x.fillStyle='rgba(230,57,70,.95)';x.fillRect(550,150,680,12);
+ x.fillStyle='#fff';x.font='bold 44px sans-serif';drawWrapped(x,document.getElementById('virtualTitle').value||'আজকের গুরুত্বপূর্ণ সংবাদ',590,245,620,58,3);
+ x.fillStyle='#ffdf8a';x.font='30px sans-serif';drawWrapped(x,document.getElementById('virtualScript').value||'সংবাদের বিস্তারিত এখানে দেখানো হবে।',590,420,620,44,5);
+ x.fillStyle='#fff';x.font='bold 25px sans-serif';x.fillText('সবার প্রয়োজনে, সঠিক সংবাদ।',55,690);
 }
 function previewVirtualVoice(){const text=document.getElementById('virtualScript').value.trim(),status=document.getElementById('virtualVoiceStatus');if(!text){status.textContent='আগে উপস্থাপকের স্ক্রিপ্ট লিখুন।';return;}if(!('speechSynthesis'in window)){status.textContent='এই ব্রাউজারে ভয়েস প্রিভিউ নেই।';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=document.getElementById('virtualVoice').value;const voices=speechSynthesis.getVoices();const match=voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.toLowerCase()));if(match)u.voice=match;u.onend=()=>status.textContent='ভয়েস প্রিভিউ শেষ।';u.onerror=()=>status.textContent='এই ডিভাইসে নির্বাচিত বাংলা ভয়েস পাওয়া যায়নি।';status.textContent=match?'বাংলা ভয়েস চলছে…':'ডিভাইসের বাংলা ভয়েস পাওয়া যায় কি না পরীক্ষা হচ্ছে…';speechSynthesis.speak(u);}
 function previewVirtualPresenter(){drawVirtualFrame(1);document.getElementById('virtualStudioStatus').textContent='উপস্থাপক প্রিভিউ প্রস্তুত।';}
-function recordVirtualVideo(){makeCanvasVideo('virtualCanvas',20,'virtualStudioStatus','NEED-NEWS-VIRTUAL-PRESENTER.webm',virtualVoiceBlob,drawVirtualFrame);}
+function recordVirtualVideo(){makeCanvasVideo('virtualCanvas',Number(document.getElementById('virtualDuration').value),'virtualStudioStatus','NEED-NEWS-VIRTUAL-PRESENTER.webm',virtualVoiceBlob,drawVirtualFrame);}
 
 drawPicture();drawVideoFrame();drawVirtualFrame();loadNews();loadVideos();loadSources();
 </script>
