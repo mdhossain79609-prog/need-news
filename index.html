@@ -391,7 +391,7 @@ if(existingNews && isFacebookPublished(existingNews)){
   if(!approve.ok)throw new Error(approved.error||"সংবাদ অনুমোদন হয়নি");
   setEditorStatus("Facebook-এ পাঠানো হচ্ছে...");
   const response=await fetch(API+"/facebook/publish",{method:"POST",headers,body:JSON.stringify({id:d.id})}),result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||"Facebook প্রকাশ ব্যর্থ");
+  if(!response.ok)throw new Error([result.error,result.details].filter(Boolean).join(" — ")||"Facebook প্রকাশ ব্যর্থ");
   setEditorStatus("সফল! Facebook-এ প্রকাশ হয়েছে। Post ID: "+(result.postId||"প্রকাশ সম্পন্ন"));
   await loadNews();
  }catch(error){setEditorStatus("প্রকাশের সমস্যা: "+error.message);}
