@@ -81,6 +81,16 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 
 <section class="panel" id="editor">
 <button class="red" onclick="goBackToNews()" style="width:100%;font-size:16px;padding:15px">← সংবাদ তালিকায় ফিরে যান</button>
+<div class="panel" id="studioChooser" style="display:none;border:2px solid #087cf0;background:#eef6ff">
+<h2>এই সংবাদটি কোন বিভাগে সম্পাদনা করবেন?</h2><p>একটি কাজ বেছে নিন—সেই স্টুডিওতে সংবাদটি স্বয়ংক্রিয়ভাবে পাঠানো হবে।</p>
+<div class="actions">
+<button onclick="goEditDestination('editor')">📝 নিউজ এডিটর</button>
+<button class="secondary" onclick="goEditDestination('translation')">🌐 বাংলা অনুবাদ</button>
+<button class="secondary" onclick="goEditDestination('picture')">🖼️ ছবি ডিজাইন</button>
+<button class="secondary" onclick="goEditDestination('general')">🎬 সাধারণ ভিডিও</button>
+<button class="secondary" onclick="goEditDestination('virtual')">🧑‍💻 ভার্চুয়াল উপস্থাপক</button>
+</div><div class="status">প্রয়োজনে পরে অন্য স্টুডিওতেও যেতে পারবেন।</div>
+</div>
 <section class="panel" id="pictureStudio">
 <h2>📰 NEED NEWS — Facebook Thumbnail Studio</h2><p>Facebook-এর জন্য একই স্থায়ী ডিজাইনে সংবাদ পোস্ট তৈরি করুন।</p>
 <label>লোগো নির্বাচন (ঐচ্ছিক)</label><input type="file" id="pictureLogoFile" accept="image/*">
@@ -134,7 +144,21 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <h2>নিউজ এডিটর</h2><p class="status">সংবাদ নির্বাচন করে সম্পাদনা করুন। খসড়া আপনার ব্রাউজারে সাময়িকভাবে থাকবে।</p>
 <label>Admin Token</label><input id="adminToken" type="password" placeholder="আপনার Admin Token লিখুন" autocomplete="off">
 <label>সংবাদ ID</label><input id="editId" type="number" placeholder="সংবাদ ID লিখুন"><button type="button" class="secondary" onclick="loadNewsById()">এই ID-এর সংবাদ খুঁজুন</button>
-<label>শিরোনাম</label><input id="editTitle" placeholder="সংবাদের শিরোনাম">
+<label>বাংলা শিরোনাম / প্রকাশের শিরোনাম</label><input id="editTitle" placeholder="বাংলা শিরোনাম লিখুন">
+<section class="panel" id="translationManager" style="border:2px solid #0b8b72;background:#f0fbf8">
+<h3>🌐 English → বাংলা অনুবাদ ব্যবস্থাপনা</h3>
+<p>ইংরেজি সংবাদ এখানে মূল হিসেবে থাকবে। অনুবাদ তৈরি করে নিচের বাংলা ঘরগুলোতে বসান, তারপর মূল এডিটরে প্রয়োগ করুন।</p>
+<label>মূল ইংরেজি শিরোনাম</label><textarea id="sourceEnglishTitle" rows="2" readonly placeholder="সংবাদ নির্বাচন করলে মূল শিরোনাম আসবে"></textarea>
+<label>মূল ইংরেজি সংক্ষিপ্ত বিবরণ</label><textarea id="sourceEnglishSummary" rows="3" readonly placeholder="মূল ইংরেজি সারাংশ"></textarea>
+<label>মূল ইংরেজি বিস্তারিত সংবাদ</label><textarea id="sourceEnglishContent" rows="6" readonly placeholder="মূল ইংরেজি সংবাদ"></textarea>
+<button type="button" class="secondary" onclick="copyTranslationPrompt()">📋 বাংলা অনুবাদের নির্দেশনা ও ইংরেজি সংবাদ কপি</button>
+<div class="notice">কপি করা লেখা ChatGPT-তে Paste করে অনুবাদ নিন। তথ্য, নাম, তারিখ ও সংখ্যা যাচাই করুন। ফ্রি সংস্করণে অনুবাদ স্বয়ংক্রিয় API দিয়ে হচ্ছে না।</div>
+<label>বাংলা অনুবাদ — শিরোনাম</label><textarea id="translatedTitle" rows="2" placeholder="অনুবাদ করা বাংলা শিরোনাম এখানে বসান"></textarea>
+<label>বাংলা অনুবাদ — সংক্ষিপ্ত বিবরণ</label><textarea id="translatedSummary" rows="3" placeholder="বাংলা সংক্ষিপ্ত বিবরণ"></textarea>
+<label>বাংলা অনুবাদ — বিস্তারিত সংবাদ</label><textarea id="translatedContent" rows="6" placeholder="বাংলা বিস্তারিত সংবাদ"></textarea>
+<div class="actions"><button type="button" onclick="applyBengaliTranslation()">বাংলা অনুবাদ এডিটরে প্রয়োগ করুন</button><button type="button" class="secondary" onclick="clearTranslationFields()">অনুবাদ ঘর খালি করুন</button></div>
+<div class="status" id="translationStatus"></div>
+</section>
 <div class="actions"><button type="button" class="secondary" onclick="tidyEditorText()">✍️ লেখা গুছিয়ে নিন</button><button type="button" class="secondary" onclick="copyRewritePrompt()">পুনর্লিখনের নির্দেশনা কপি</button></div><div class="status" id="textToolsStatus" aria-live="polite">এই দুটি বাটনের ফলাফল এখানে দেখাবে।</div>
 <div class="notice">“লেখা গুছিয়ে নিন” অতিরিক্ত ফাঁকা জায়গা ও বিরামচিহ্ন ঠিক করে; এটি AI দিয়ে নতুন সংবাদ লেখে না। নতুন ভাষায় পুনর্লিখতে চাইলে “পুনর্লিখনের নির্দেশনা কপি” ব্যবহার করে AI-তে খসড়া তৈরি করুন এবং তথ্য ও সূত্র যাচাই করে এখানে বসান।</div>
 <label>সংক্ষিপ্ত বিবরণ</label><textarea id="editSummary" placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
@@ -220,9 +244,48 @@ function editNews(id){
  const fields={editId:n.id,editTitle:n.title,editSummary:n.summary,editContent:n.content,editSource:n.source_name,editUrl:n.source_url,editCategory:n.category,editImage:n.image_url,editVideo:n.video_url};
  Object.entries(fields).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v??"";});
  const fbTime=n.fb_published_at||n.facebook_published_at||"";
+ document.getElementById("sourceEnglishTitle").value=n.title||"";
+ document.getElementById("sourceEnglishSummary").value=n.summary||"";
+ document.getElementById("sourceEnglishContent").value=n.content||"";
+ document.getElementById("translatedTitle").value=n.title_bn||n.bengali_title||"";
+ document.getElementById("translatedSummary").value=n.summary_bn||n.bengali_summary||"";
+ document.getElementById("translatedContent").value=n.content_bn||n.bengali_content||"";
+ document.getElementById("studioChooser").style.display="block";
  document.getElementById("editorStatus").textContent=fbTime?"এই সংবাদ Facebook-এ প্রকাশিত হয়েছিল: "+formatPublishTime(fbTime)+"। আবার প্রকাশ করবেন না।":"এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
+function goEditDestination(where){
+ const targets={editor:"editTitle",translation:"translationManager",picture:"pictureStudio",general:"videoStudio",virtual:"virtualStudio"};
+ const target=document.getElementById(targets[where]||"editTitle");
+ const title=document.getElementById("editTitle").value,summary=document.getElementById("editSummary").value,content=document.getElementById("editContent").value;
+ if(where==="picture"){document.getElementById("pictureTitle").value=title;document.getElementById("pictureText").value=summary;drawPicture();}
+ if(where==="general"){document.getElementById("videoTitle").value=title;document.getElementById("videoText").value=summary||content;drawVideoFrame();}
+ if(where==="virtual"){document.getElementById("virtualTitle").value=title;document.getElementById("virtualScript").value=content||summary;drawVirtualFrame();}
+ if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+async function copyTranslationPrompt(){
+ const title=document.getElementById("sourceEnglishTitle").value.trim(),summary=document.getElementById("sourceEnglishSummary").value.trim(),content=document.getElementById("sourceEnglishContent").value.trim();
+ if(!title&&!summary&&!content){document.getElementById("translationStatus").textContent="আগে সংবাদ তালিকা থেকে একটি সংবাদ নির্বাচন করুন।";return;}
+ const prompt=`নিচের ইংরেজি সংবাদটি নির্ভুল, স্বাভাবিক ও সহজবোধ্য বাংলায় অনুবাদ করুন। এটি শব্দে-শব্দে অস্বাভাবিক অনুবাদ করবেন না। কোনো নতুন তথ্য, অনুমান বা অতিরঞ্জন যোগ করবেন না। ব্যক্তি, স্থান, প্রতিষ্ঠান, তারিখ, সংখ্যা, উদ্ধৃতি ও বক্তব্যের অর্থ অক্ষুণ্ণ রাখুন। তথ্য অস্পষ্ট হলে [যাচাই প্রয়োজন] লিখুন। আউটপুটে আলাদা করে দিন: বাংলা শিরোনাম, বাংলা সংক্ষিপ্ত বিবরণ, বাংলা বিস্তারিত অনুবাদ। মূল সংবাদসূত্রের নাম ও লিংক অপরিবর্তিত রাখুন।
+
+ENGLISH HEADLINE:
+${title}
+
+ENGLISH SUMMARY:
+${summary}
+
+ENGLISH FULL TEXT:
+${content}`;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);}else{const t=document.createElement("textarea");t.value=prompt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();if(!document.execCommand("copy"))throw new Error("Copy blocked");t.remove();}document.getElementById("translationStatus").textContent="ইংরেজি সংবাদ ও অনুবাদ নির্দেশনা কপি হয়েছে। ChatGPT-তে Paste করুন।";}
+ catch(e){document.getElementById("translationStatus").textContent="কপি হয়নি। আবার চেষ্টা করুন অথবা ইংরেজি লেখা নির্বাচন করে Copy করুন।";}
+}
+function applyBengaliTranslation(){
+ const t=document.getElementById("translatedTitle").value.trim(),s=document.getElementById("translatedSummary").value.trim(),c=document.getElementById("translatedContent").value.trim();
+ if(!t&&!s&&!c){document.getElementById("translationStatus").textContent="আগে বাংলা অনুবাদ বসান।";return;}
+ if(t)document.getElementById("editTitle").value=t;if(s)document.getElementById("editSummary").value=s;if(c)document.getElementById("editContent").value=c;
+ document.getElementById("translationStatus").textContent="বাংলা অনুবাদ নিউজ এডিটরে বসানো হয়েছে। এখন তথ্য যাচাই করে সংরক্ষণ করুন।";
+}
+function clearTranslationFields(){["translatedTitle","translatedSummary","translatedContent"].forEach(id=>document.getElementById(id).value="");document.getElementById("translationStatus").textContent="অনুবাদের ঘর খালি করা হয়েছে।";}
 function editorData(){return {id:Number(document.getElementById("editId").value),title:document.getElementById("editTitle").value.trim(),summary:document.getElementById("editSummary").value.trim(),content:document.getElementById("editContent").value.trim(),source_name:document.getElementById("editSource").value.trim(),source_url:document.getElementById("editUrl").value.trim(),category:document.getElementById("editCategory").value,image_url:document.getElementById("editImage").value.trim(),video_url:document.getElementById("editVideo").value.trim()};}
 function setEditorStatus(msg){document.getElementById("editorStatus").textContent=msg;const toolsStatus=document.getElementById("textToolsStatus");if(toolsStatus)toolsStatus.textContent=msg;}
 function saveLocalDraft(){
