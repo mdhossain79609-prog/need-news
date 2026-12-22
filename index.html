@@ -30,7 +30,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccd6e3;border-ra
 label{display:block;font-weight:700;margin:12px 0 5px}.panel{padding:18px;margin-top:22px}.panel h2{margin-top:0}
 .search{margin:15px 0}.status{font-size:13px;color:var(--muted);padding:8px 0}.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .channel{background:white;border:1px solid var(--border);border-radius:10px;padding:13px;text-decoration:none;color:var(--navy);font-weight:800}.channel small{display:block;color:var(--muted);font-weight:400}
-.notice{background:#fff8e6;border:1px solid #f1d99a;padding:13px;border-radius:9px;font-size:13px;line-height:1.8}
+.news-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.news-row-main{min-width:0;flex:1}.news-row h3{font-size:16px;line-height:1.55;margin:5px 0 2px}.fb-published{display:inline-block;background:#e7f7ed;color:#176b35;border:1px solid #b9e3c5;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:800;margin-top:7px}.fb-not-published{display:inline-block;background:#fff4df;color:#815400;border:1px solid #f0d69a;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;margin-top:7px}.news-row button{flex-shrink:0;margin:0}.notice{background:#fff8e6;border:1px solid #f1d99a;padding:13px;border-radius:9px;font-size:13px;line-height:1.8}
 footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-align:center;font-size:13px}.hidden{display:none!important}
 #pictureStudio,#videoStudio{scroll-margin-top:15px}#pictureCanvas,#videoCanvas{display:block;max-width:100%;height:auto;border:1px solid #ccd6e3}
 #pictureStudio button,#videoStudio button{margin-right:5px;margin-bottom:5px}
@@ -114,7 +114,7 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <label>Admin Token</label><input id="adminToken" type="password" placeholder="আপনার Admin Token লিখুন" autocomplete="off">
 <label>সংবাদ ID</label><input id="editId" type="number" placeholder="সংবাদ ID লিখুন"><button type="button" class="secondary" onclick="loadNewsById()">এই ID-এর সংবাদ খুঁজুন</button>
 <label>শিরোনাম</label><input id="editTitle" placeholder="সংবাদের শিরোনাম">
-<div class="actions"><button type="button" class="secondary" onclick="tidyEditorText()">✍️ লেখা গুছিয়ে নিন</button><button type="button" class="secondary" onclick="copyRewritePrompt()">পুনর্লিখনের নির্দেশনা কপি</button></div>
+<div class="actions"><button type="button" class="secondary" onclick="tidyEditorText()">✍️ লেখা গুছিয়ে নিন</button><button type="button" class="secondary" onclick="copyRewritePrompt()">পুনর্লিখনের নির্দেশনা কপি</button></div><div class="status" id="textToolsStatus" aria-live="polite">এই দুটি বাটনের ফলাফল এখানে দেখাবে।</div>
 <div class="notice">“লেখা গুছিয়ে নিন” অতিরিক্ত ফাঁকা জায়গা ও বিরামচিহ্ন ঠিক করে; এটি AI দিয়ে নতুন সংবাদ লেখে না। নতুন ভাষায় পুনর্লিখতে চাইলে “পুনর্লিখনের নির্দেশনা কপি” ব্যবহার করে AI-তে খসড়া তৈরি করুন এবং তথ্য ও সূত্র যাচাই করে এখানে বসান।</div>
 <label>সংক্ষিপ্ত বিবরণ</label><textarea id="editSummary" placeholder="সংক্ষিপ্ত বিবরণ"></textarea>
 <label>বিস্তারিত সংবাদ</label><textarea id="editContent" placeholder="বিস্তারিত সংবাদ লিখুন"></textarea>
@@ -167,15 +167,19 @@ async function loadNews(){
  try{allNews=await getData("/news?limit=300");document.getElementById("newsCount").textContent=allNews.length;renderNews();status.textContent=allNews.length+"টি সংবাদ পাওয়া গেছে।";}
  catch(e){allNews=[];document.getElementById("newsCount").textContent="—";document.getElementById("newsCards").innerHTML="<div class=\"notice\">সংবাদ লোড করা যায়নি। <b>কারণ:</b> "+esc(e.message)+"<br>🔄 আবার চেষ্টা করতে ‘এখনই খবর আপডেট করুন’ চাপুন।</div>";status.textContent="API থেকে সংবাদ আনা যায়নি।";}
 }
+function formatPublishTime(value){
+ const d=new Date(value);if(!Number.isFinite(d.getTime()))return String(value);
+ return new Intl.DateTimeFormat("bn-BD",{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Dhaka"}).format(d)+" (বাংলাদেশ সময়)";
+}
 function renderNews(){
  const q=(document.getElementById("newsSearch").value||"").toLowerCase();
  const items=[...allNews].sort((a,b)=>Number(b.id||0)-Number(a.id||0)).filter(n=>String(n.title||"").toLowerCase().includes(q)||String(n.summary||"").toLowerCase().includes(q));
  const box=document.getElementById("newsCards");
  if(!items.length){box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";return;}
  box.innerHTML=items.map(n=>{
-  const img=validUrl(n.image_url||"");const url=validUrl(n.source_url||"");
-  return `<article class="card" id="news-card-${Number(n.id)}">${img!=="#" ? `<img class="thumb" src="${esc(img)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">📰</div>`}
-  <div class="cardbody"><div class="meta">${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div><h3>${esc(n.title||"শিরোনাম নেই")}</h3><p>${esc(n.summary||"বিস্তারিত বিবরণ নেই।")}</p><div class="actions">${url!=="#"?`<a href="${esc(url)}" target="_blank" rel="noopener">মূল সংবাদ দেখুন →</a>`:""}<button onclick="editNews(${Number(n.id)})">সম্পাদনা</button></div></div></article>`;
+  const postedAt=n.fb_published_at||n.facebook_published_at||"";
+  const fbLabel=postedAt ? ` <div class="fb-published">✓ Facebook-এ প্রকাশিত · ${esc(formatPublishTime(postedAt))}</div>` : ` <div class="fb-not-published">● এখনো Facebook-এ প্রকাশ হয়নি</div>`;
+  return `<article class="news-row" id="news-card-${Number(n.id)}"><div class="news-row-main"><div class="meta">#${Number(n.id)} · ${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div><h3>${esc(n.title||"শিরোনাম নেই")}</h3>${fbLabel}</div><button onclick="editNews(${Number(n.id)})">সম্পাদনা</button></article>`;
  }).join("");
 }
 async function loadVideos(){
@@ -194,11 +198,12 @@ function editNews(id){
  lastEditedNewsId=Number(id);
  const fields={editId:n.id,editTitle:n.title,editSummary:n.summary,editContent:n.content,editSource:n.source_name,editUrl:n.source_url,editCategory:n.category,editImage:n.image_url,editVideo:n.video_url};
  Object.entries(fields).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v??"";});
- document.getElementById("editorStatus").textContent="সংবাদটি সম্পাদনার জন্য খোলা হয়েছে।";
+ const fbTime=n.fb_published_at||n.facebook_published_at||"";
+ document.getElementById("editorStatus").textContent=fbTime?"এই সংবাদ Facebook-এ প্রকাশিত হয়েছিল: "+formatPublishTime(fbTime)+"। আবার প্রকাশ করবেন না।":"এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 function editorData(){return {id:Number(document.getElementById("editId").value),title:document.getElementById("editTitle").value.trim(),summary:document.getElementById("editSummary").value.trim(),content:document.getElementById("editContent").value.trim(),source_name:document.getElementById("editSource").value.trim(),source_url:document.getElementById("editUrl").value.trim(),category:document.getElementById("editCategory").value,image_url:document.getElementById("editImage").value.trim(),video_url:document.getElementById("editVideo").value.trim()};}
-function setEditorStatus(msg){document.getElementById("editorStatus").textContent=msg;}
+function setEditorStatus(msg){document.getElementById("editorStatus").textContent=msg;const toolsStatus=document.getElementById("textToolsStatus");if(toolsStatus)toolsStatus.textContent=msg;}
 function saveLocalDraft(){
  const d=editorData();if(!d.title){setEditorStatus("শিরোনাম লিখুন।");return;}
  try{const drafts=JSON.parse(localStorage.getItem("needNewsDrafts")||"[]");drafts.push({...d,saved_at:new Date().toISOString()});localStorage.setItem("needNewsDrafts",JSON.stringify(drafts));setEditorStatus("খসড়া এই ব্রাউজারে সংরক্ষিত হয়েছে; ডেটাবেসে পাঠানো হয়নি।");}
@@ -231,13 +236,22 @@ async function saveToDatabase(){
 }
 function tidyText(value){return String(value||"").replace(/\r\n/g,"\n").split("\n").map(line=>line.replace(/[ \t]+/g," ").trim()).join("\n").replace(/[ \t]*([,;:!?।])[ \t]*/g,"$1 ").replace(/ {2,}/g," ").trim();}
 function tidyEditorText(){
- ["editTitle","editSummary","editContent"].forEach(id=>{const el=document.getElementById(id);el.value=tidyText(el.value);});
- setEditorStatus("অতিরিক্ত ফাঁকা জায়গা ও বিরামচিহ্ন গুছিয়ে দেওয়া হয়েছে। তথ্য বা বাক্যের অর্থ পরিবর্তন করা হয়নি।");
+ const ids=["editTitle","editSummary","editContent"];
+ let changed=false;
+ ids.forEach(id=>{const el=document.getElementById(id);const before=el.value;const after=tidyText(before);if(before!==after)changed=true;el.value=after;});
+ setEditorStatus(changed?"লেখার অতিরিক্ত ফাঁকা জায়গা ও বিরামচিহ্ন গুছিয়ে দেওয়া হয়েছে।":"লেখা আগে থেকেই গুছানো আছে, তাই কোনো পরিবর্তন হয়নি।");
 }
 async function copyRewritePrompt(){
- const d=editorData();const text=`নিচের সংবাদটি নতুন, স্বাভাবিক ও পরিষ্কার বাংলায় নিজস্ব ভাষায় পুনর্লিখুন। মূল তথ্য, ব্যক্তি/প্রতিষ্ঠানের নাম, তারিখ, সংখ্যা, উদ্ধৃতি ও বক্তব্যের অর্থ অপরিবর্তিত রাখুন। কোনো তথ্য যোগ বা অনুমান করবেন না। তথ্য অস্পষ্ট হলে তা চিহ্নিত করুন। মূল সংবাদসূত্রের নাম ও লিংক আলাদা করে রাখুন।\n\nশিরোনাম: ${d.title}\n\nসংক্ষিপ্ত বিবরণ: ${d.summary}\n\nবিস্তারিত: ${d.content}\n\nসূত্র: ${d.source_name}\nমূল লিংক: ${d.source_url}`;
- try{await navigator.clipboard.writeText(text);setEditorStatus("পুনর্লিখনের নির্দেশনা ও সংবাদ কপি হয়েছে। AI-তে দিয়ে যাচাই করা খসড়া এখানে বসান।");}
- catch(e){setEditorStatus("কপি করা যায়নি। ব্রাউজারের Clipboard অনুমতি পরীক্ষা করুন।");}
+ const d=editorData();
+ if(!d.title&&!d.summary&&!d.content){setEditorStatus("আগে শিরোনাম, সংক্ষিপ্ত বিবরণ অথবা বিস্তারিত সংবাদ লিখুন/লোড করুন।");return;}
+ const promptText=`নিচের সংবাদটি নতুন, স্বাভাবিক ও পরিষ্কার বাংলায় নিজস্ব ভাষায় পুনর্লিখুন। মূল তথ্য, ব্যক্তি/প্রতিষ্ঠানের নাম, তারিখ, সংখ্যা, উদ্ধৃতি ও বক্তব্যের অর্থ অপরিবর্তিত রাখুন। কোনো তথ্য যোগ বা অনুমান করবেন না। তথ্য অস্পষ্ট হলে তা চিহ্নিত করুন। মূল সংবাদসূত্রের নাম ও লিংক আলাদা করে রাখুন।\n\nশিরোনাম: ${d.title}\n\nসংক্ষিপ্ত বিবরণ: ${d.summary}\n\nবিস্তারিত: ${d.content}\n\nসূত্র: ${d.source_name}\nমূল লিংক: ${d.source_url}`;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(promptText);setEditorStatus("নির্দেশনা ও সংবাদ কপি হয়েছে। এখন AI চ্যাটে Paste করুন।");return;}
+  const helper=document.createElement("textarea");helper.value=promptText;helper.style.position="fixed";helper.style.opacity="0";document.body.appendChild(helper);helper.focus();helper.select();
+  const ok=document.execCommand("copy");helper.remove();
+  if(!ok)throw new Error("Clipboard copy blocked");
+  setEditorStatus("নির্দেশনা ও সংবাদ কপি হয়েছে। এখন AI চ্যাটে Paste করুন।");
+ }catch(e){setEditorStatus("স্বয়ংক্রিয় কপি হয়নি। নিচের বার্তাটি নির্বাচন করে Copy করুন: "+e.message);}
 }
 
 function readImage(file,callback){if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>callback(img);img.onerror=()=>document.getElementById("pictureStatus").textContent="ছবিটি পড়া যায়নি।";img.src=reader.result;};reader.readAsDataURL(file);}
