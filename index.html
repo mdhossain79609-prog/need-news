@@ -171,15 +171,45 @@ function formatPublishTime(value){
  const d=new Date(value);if(!Number.isFinite(d.getTime()))return String(value);
  return new Intl.DateTimeFormat("bn-BD",{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Dhaka"}).format(d)+" (বাংলাদেশ সময়)";
 }
+function isFacebookPublished(n){
+ return Boolean(n.fb_post_id || n.fb_published_at || n.facebook_published_at);
+}
+
 function renderNews(){
  const q=(document.getElementById("newsSearch").value||"").toLowerCase();
- const items=[...allNews].sort((a,b)=>Number(b.id||0)-Number(a.id||0)).filter(n=>String(n.title||"").toLowerCase().includes(q)||String(n.summary||"").toLowerCase().includes(q));
+
+ const items=[...allNews]
+  .sort((a,b)=>Number(b.id||0)-Number(a.id||0))
+  .filter(n=>
+   String(n.title||"").toLowerCase().includes(q)||
+   String(n.summary||"").toLowerCase().includes(q)
+  );
+
  const box=document.getElementById("newsCards");
- if(!items.length){box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";return;}
+
+ if(!items.length){
+  box.innerHTML="<p>কোনো সংবাদ পাওয়া যায়নি।</p>";
+  return;
+ }
+
  box.innerHTML=items.map(n=>{
+  const published=isFacebookPublished(n);
   const postedAt=n.fb_published_at||n.facebook_published_at||"";
-  const fbLabel=postedAt ? ` <div class="fb-published">✓ Facebook-এ প্রকাশিত · ${esc(formatPublishTime(postedAt))}</div>` : ` <div class="fb-not-published">● এখনো Facebook-এ প্রকাশ হয়নি</div>`;
-  return `<article class="news-row" id="news-card-${Number(n.id)}"><div class="news-row-main"><div class="meta">#${Number(n.id)} · ${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div><h3>${esc(n.title||"শিরোনাম নেই")}</h3>${fbLabel}</div><button onclick="editNews(${Number(n.id)})">সম্পাদনা</button></article>`;
+
+  const fbLabel=published
+   ? `<div class="fb-published">✓ Facebook-এ প্রকাশিত${postedAt?" · "+esc(formatPublishTime(postedAt)):" · প্রকাশের সময় পাওয়া যায়নি"}</div>`
+   : `<div class="fb-not-published">● এখনো Facebook-এ প্রকাশ হয়নি</div>`;
+
+  return `
+   <article class="news-row" id="news-card-${Number(n.id)}">
+    <div class="news-row-main">
+     <div class="meta">#${Number(n.id)} · ${esc(n.category||"সংবাদ")} · ${esc(n.source_name||"সংবাদসূত্র")}</div>
+     <h3>${esc(n.title||"শিরোনাম নেই")}</h3>
+     ${fbLabel}
+    </div>
+    <button onclick="editNews(${Number(n.id)})">সম্পাদনা</button>
+   </article>
+  `;
  }).join("");
 }
 async function loadVideos(){
@@ -199,7 +229,11 @@ function editNews(id){
  const fields={editId:n.id,editTitle:n.title,editSummary:n.summary,editContent:n.content,editSource:n.source_name,editUrl:n.source_url,editCategory:n.category,editImage:n.image_url,editVideo:n.video_url};
  Object.entries(fields).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v??"";});
  const fbTime=n.fb_published_at||n.facebook_published_at||"";
- document.getElementById("editorStatus").textContent=fbTime?"এই সংবাদ Facebook-এ প্রকাশিত হয়েছিল: "+formatPublishTime(fbTime)+"। আবার প্রকাশ করবেন না।":"এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
+
+document.getElementById("editorStatus").textContent=
+ isFacebookPublished(n)
+ ? "এই সংবাদ Facebook-এ প্রকাশিত হয়েছে। "+(fbTime?formatPublishTime(fbTime):"প্রকাশের সময় পাওয়া যায়নি।")+" আবার প্রকাশ করবেন না।"
+ : "এই সংবাদটি Facebook-এ প্রকাশিত হওয়ার রেকর্ড পাওয়া যায়নি।";
  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 function editorData(){return {id:Number(document.getElementById("editId").value),title:document.getElementById("editTitle").value.trim(),summary:document.getElementById("editSummary").value.trim(),content:document.getElementById("editContent").value.trim(),source_name:document.getElementById("editSource").value.trim(),source_url:document.getElementById("editUrl").value.trim(),category:document.getElementById("editCategory").value,image_url:document.getElementById("editImage").value.trim(),video_url:document.getElementById("editVideo").value.trim()};}
@@ -340,6 +374,12 @@ function showLatestNews(){
 }
 async function publishToFacebook(){
  const token=document.getElementById("adminToken").value.trim(),d=editorData();if(!token){setEditorStatus("Admin Token লিখুন।");return;}if(!Number.isInteger(d.id)||d.id<1||!d.title){setEditorStatus("সঠিক সংবাদ ID ও শিরোনাম দিন।");return;}
+ const existingNews=allNews.find(n=>Number(n.id)===d.id);
+
+if(existingNews && isFacebookPublished(existingNews)){
+ setEditorStatus("এই সংবাদটি ইতিমধ্যে Facebook-এ প্রকাশিত হয়েছে। আবার প্রকাশ করা যাবে না।");
+ return;
+}
  if(!confirm("সম্পাদিত সংবাদটি আগে ডেটাবেসে সংরক্ষণ করে Facebook Page-এ প্রকাশ করবেন?"))return;
  const headers={"Content-Type":"application/json","Authorization":"Bearer "+token};
  setEditorStatus("প্রথমে সম্পাদিত সংবাদ ডেটাবেসে সংরক্ষণ হচ্ছে...");
