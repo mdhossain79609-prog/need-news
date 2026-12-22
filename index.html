@@ -35,13 +35,15 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 #pictureStudio,#videoStudio,#virtualStudio{scroll-margin-top:15px}#pictureCanvas,#videoCanvas,#virtualCanvas{display:block;max-width:100%;height:auto;border:1px solid #ccd6e3}
 #pictureStudio button,#videoStudio button,#virtualStudio button{margin-right:5px;margin-bottom:5px}
 @media(max-width:650px){.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.brand{font-size:25px}.channels{grid-template-columns:1fr}}
+#pictureStudio,#videoStudio,#virtualStudio{display:none!important}
 </style>
+<link rel="stylesheet" href="creative-studio.css">
 </head>
 <body>
 <header>
 <div><div class="brand">NEED <span>NEWS</span></div><div class="tagline">INTERNATIONAL NEWS NETWORK · সবার প্রয়োজন, সঠিক সংবাদ</div></div>
 <nav>
-<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#pictureStudio">ছবি ডিজাইন</a><a href="#videoStudio">নিউজ ভিডিও</a><a href="#virtualStudio">গ্রাফিক উপস্থাপক</a>
+<a href="#home">হোম</a><a href="#news">লিখিত সংবাদ</a><a href="#videos">ভিডিও সংবাদ</a><a href="#tv">টিভি চ্যানেল</a><a href="#editor">নিউজ এডিটর</a><a href="#nnCreative">CREATIVE STUDIO</a>
 </nav>
 </header>
 <div class="breaking"><b>ব্রেকিং</b> বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ সংবাদ</div>
@@ -91,7 +93,22 @@ footer{margin-top:35px;background:var(--navy);color:#dce9ff;padding:25px;text-al
 <button class="secondary" onclick="goEditDestination('virtual')">🧑‍💻 ভার্চুয়াল উপস্থাপক</button>
 </div><div class="status">প্রয়োজনে পরে অন্য স্টুডিওতেও যেতে পারবেন।</div>
 </div>
-<section class="panel" id="studioDirectory"><h2>NEED NEWS — কাজের স্টুডিও</h2><p>শুধু তিনটি প্রয়োজনীয় কাজ: সংবাদ ছবি, সাধারণ ভিডিও, এবং গ্রাফিক উপস্থাপক ভিডিও।</p><div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><a href="#pictureStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🖼️ ছবি ডিজাইন</a><a href="#videoStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🎬 সাধারণ নিউজ ভিডিও</a><a href="#virtualStudio" style="display:block;text-align:center;background:#1769aa;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:700">🎙️ গ্রাফিক উপস্থাপক</a></div></section>
+<section class="panel" id="studioDirectory"><h2>NEED NEWS — CREATIVE STUDIO</h2><p>একটি সমন্বিত কর্মক্ষেত্র: ছবি, ভিডিও, 3D-ধাঁচের লেখা, আলো, ঝিলিক, থাম্বনেইল ও প্রজেক্ট সংরক্ষণ।</p><a href="#nnCreative" style="display:inline-block;background:#1769aa;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:800">🎨 CREATIVE STUDIO খুলুন</a></section>
+<section class="panel" id="nnCreative">
+<div class="cs-top"><div><div class="cs-brand">NEED NEWS <span>CREATIVE</span></div><h2>PHOTO • VIDEO • 3D • LIGHTING</h2><p>ছবি ও ভিডিওর জন্য এক জায়গায় সম্পাদনা, আলোর ইফেক্ট ও Thumbnail তৈরি।</p></div><span class="cs-pill">BETA • FREE TOOLS</span></div>
+<div class="cs-tabs"><button id="csPhotoTab" class="active">🖼️ Photo Editor</button><button id="csVideoTab" class="secondary">🎬 Video Editor</button></div>
+<div class="cs-layout"><div class="cs-work"><div class="cs-stage"><canvas id="csCanvas" width="1280" height="720"></canvas></div>
+<div id="csPhoto" class="cs-field"><label>গ্যালারি থেকে ছবি নির্বাচন</label><input id="csImage" type="file" accept="image/*"></div>
+<div id="csVideo" class="cs-field cs-hidden"><label>ভিডিও নির্বাচন</label><input id="csVideoFile" type="file" accept="video/*"><div class="cs-actions"><button id="csPlay">ভিডিও চালান</button><button id="csPause" class="secondary">বিরতি</button></div><div class="cs-timeline"><b>ভিডিও প্রিভিউ ট্র্যাক</b><div class="cs-track">ভিডিও ব্যাকগ্রাউন্ড + টেক্সট + লাইটিং</div><small>এই সংস্করণে ভিডিওর ওপর গ্রাফিক/লেখা বসিয়ে WebM রেকর্ড করা যায়; পূর্ণ multi-clip timeline ও audio mixing পরবর্তী ইঞ্জিনে যুক্ত হবে।</small></div></div>
+<div class="cs-actions"><button id="csPNG">PNG Thumbnail Export</button><button id="csRecord" class="secondary">ভিডিও রেকর্ড করুন</button><button id="csProject" class="secondary">প্রজেক্ট সেটিংস সেভ</button><button id="csAddNews" class="secondary">নিউজ শিরোনাম নিন</button></div><div id="csStatus" class="cs-status" aria-live="polite">ছবি বা ভিডিও নির্বাচন করে শুরু করুন।</div></div>
+<aside class="cs-tools"><h3>ডিজাইন ও 3D কন্ট্রোল</h3>
+<div class="cs-field"><label>শিরোনাম / 3D Text</label><input id="csText" type="text" value="NEED NEWS"></div><div class="cs-field"><label>সাবটাইটেল</label><input id="csSub" type="text" value="INTERNATIONAL NEWS NETWORK"></div>
+<div class="cs-field"><label>ফন্ট</label><select id="csFont"><option value="Noto Sans Bengali, sans-serif">বাংলা Sans</option><option value="serif">Serif</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option></select></div>
+<div class="cs-grid2"><div class="cs-field"><label>লেখার রং</label><input id="csColor" type="color" value="#ffffff"></div><div class="cs-field"><label>Outline রং</label><input id="csStroke" type="color" value="#08234b"></div><div class="cs-field"><label>Glow / Neon রং</label><input id="csGlow" type="color" value="#00cfff"></div><div class="cs-field"><label>আকার</label><input id="csScale" type="range" min="50" max="160" value="100"></div></div>
+<div class="cs-field"><label>Glow শক্তি</label><input id="csGlowPower" type="range" min="0" max="45" value="18"></div><div class="cs-field"><label>3D Depth</label><input id="csDepth" type="range" min="0" max="18" value="5"></div><div class="cs-field"><label>Sparkle / ঝিকিমিকি</label><input id="csShine" type="range" min="0" max="90" value="35"></div><div class="cs-field"><label>লেখার কোণ</label><input id="csAngle" type="range" min="-20" max="20" value="0"></div>
+<div class="cs-field"><label>Export অনুপাত</label><select id="csRatio"><option value="landscape">16:9 Landscape</option><option value="portrait">9:16 Portrait</option><option value="square">1:1 Square</option><option value="story">9:16 Story</option></select></div><div class="cs-actions"><button id="csReset" class="secondary">ডিজাইন রিসেট</button></div>
+<div class="cs-note">এই সংস্করণে Photo Canvas, বাংলা/ইংরেজি টেক্সট, রং, Outline, Glow, 3D Depth, Sparkle, Aspect Ratio, PNG Export, Project Settings এবং Canvas-ভিত্তিক WebM রেকর্ডিং কাজ করে। উন্নত Layer/Sticker/Background Removal এবং পূর্ণ CapCut-ধাঁচের বহু-ট্র্যাক ভিডিও/অডিও Export-এর জন্য পরবর্তী ইঞ্জিন সংযোজন প্রয়োজন।</div>
+</aside></div></section>
 <section class="panel" id="pictureStudio">
 <h2>🖼️ NEED NEWS — ছবি ডিজাইন স্টুডিও</h2><p>Facebook-এর জন্য একই স্থায়ী ডিজাইনে সংবাদ পোস্ট তৈরি করুন।</p>
 <label>লোগো নির্বাচন (ঐচ্ছিক)</label><input type="file" id="pictureLogoFile" accept="image/*">
@@ -257,12 +274,10 @@ function editNews(id){
  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 function goEditDestination(where){
- const targets={editor:"editTitle",translation:"translationManager",picture:"pictureStudio",general:"videoStudio",virtual:"virtualStudio"};
+ const targets={editor:"editTitle",translation:"translationManager",picture:"nnCreative",general:"nnCreative",virtual:"nnCreative"};
  const target=document.getElementById(targets[where]||"editTitle");
  const title=document.getElementById("editTitle").value,summary=document.getElementById("editSummary").value,content=document.getElementById("editContent").value;
- if(where==="picture"){document.getElementById("pictureTitle").value=title;document.getElementById("pictureText").value=summary;drawPicture();}
- if(where==="general"){document.getElementById("videoTitle").value=title;document.getElementById("videoText").value=summary||content;drawVideoFrame();}
- if(where==="virtual"){document.getElementById("virtualTitle").value=title;document.getElementById("virtualScript").value=content||summary;drawVirtualFrame();}
+ if(["picture","general","virtual"].includes(where)){const studioTitle=document.getElementById("csText");const studioSub=document.getElementById("csSub");if(studioTitle)studioTitle.value=title;if(studioSub)studioSub.value=summary||content;document.getElementById("csText")?.dispatchEvent(new Event("input"));document.getElementById("csSub")?.dispatchEvent(new Event("input"));if(where==="general"||where==="virtual")document.getElementById("csVideoTab")?.click();else document.getElementById("csPhotoTab")?.click();}
  if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}
  if(where==="translation"){autoTranslateNews();}
 }
@@ -545,5 +560,6 @@ function recordVirtualVideo(){makeCanvasVideo('virtualCanvas',Number(document.ge
 
 drawPicture();drawVideoFrame();drawVirtualFrame();loadNews();loadVideos();loadSources();
 </script>
+<script src="creative-studio.js"></script>
 </body>
 </html>
